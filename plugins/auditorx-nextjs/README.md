@@ -4,10 +4,10 @@ Review a Next.js App Router diff in Codex and get findings with a file, line, ru
 
 ## Install in Codex
 
-With Codex CLI and Git installed, run these commands to install from the v0.1 branch.
+With Codex CLI and Git installed, run these commands to install from GitHub.
 
 ```sh
-codex plugin marketplace add thananan-ipx/AuditorX --ref codex/nextjs-skill-v0.1
+codex plugin marketplace add thananan-ipx/AuditorX
 codex plugin add auditorx-nextjs@auditorx
 ```
 

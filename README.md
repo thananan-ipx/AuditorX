@@ -3,6 +3,6 @@
 [Install the Codex plugin and try a Next.js diff review](plugins/auditorx-nextjs/README.md)
 
 ```sh
-codex plugin marketplace add thananan-ipx/AuditorX --ref codex/nextjs-skill-v0.1
+codex plugin marketplace add thananan-ipx/AuditorX
 codex plugin add auditorx-nextjs@auditorx
 ```
