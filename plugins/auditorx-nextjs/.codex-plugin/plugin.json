@@ -1,0 +1,12 @@
+{
+  "name": "auditorx-nextjs",
+  "version": "0.1.0",
+  "description": "Review Next.js App Router changes using the public AuditorX checklist.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AuditorX Next.js",
+    "shortDescription": "Review Next.js App Router changes",
+    "developerName": "AuditorX",
+    "category": "Developer Tools"
+  }
+}

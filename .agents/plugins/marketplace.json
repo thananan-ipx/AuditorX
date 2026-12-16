@@ -1,0 +1,12 @@
+{
+  "name": "auditorx",
+  "interface": { "displayName": "AuditorX" },
+  "plugins": [
+    {
+      "name": "auditorx-nextjs",
+      "source": { "source": "local", "path": "./plugins/auditorx-nextjs" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Developer Tools"
+    }
+  ]
+}

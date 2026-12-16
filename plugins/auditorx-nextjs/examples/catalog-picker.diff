@@ -1,0 +1,31 @@
+diff --git a/app/catalog/category-picker.tsx b/app/catalog/category-picker.tsx
+new file mode 100644
+--- /dev/null
++++ b/app/catalog/category-picker.tsx
+@@ -0,0 +1,26 @@
++// app/catalog/category-picker.tsx
++"use client";
++
++import { useEffect, useState } from "react";
++
++export function CategoryPicker() {
++  const [category, setCategory] = useState("books");
++  const [items, setItems] = useState<string[]>([]);
++
++  useEffect(() => {
++    fetch("/api/catalog?category=" + encodeURIComponent(category))
++      .then((response) => response.json())
++      .then((data: { items: string[] }) => setItems(data.items));
++  }, [category]);
++
++  return (
++    <>
++      <label htmlFor="category">Category</label>
++      <select id="category" value={category} onChange={(event) => setCategory(event.target.value)}>
++        <option value="books">Books</option>
++        <option value="games">Games</option>
++      </select>
++      <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
++    </>
++  );
++}

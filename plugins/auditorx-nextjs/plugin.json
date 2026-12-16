@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "auditorx-nextjs",
+  "version": "0.1.0",
+  "description": "Review Next.js App Router changes using the public AuditorX checklist.",
+  "author": { "name": "AuditorX" },
+  "repository": "https://github.com/thananan-ipx/AuditorX",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AuditorX Next.js",
+        "shortDescription": "Review Next.js App Router changes",
+        "developerName": "AuditorX",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}
