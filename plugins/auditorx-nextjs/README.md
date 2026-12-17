@@ -1,23 +1,73 @@
-# AuditorX Next.js Skill v0.1
+# AuditorX Next.js skills
 
-Review a Next.js App Router diff in Codex and get findings with a file, line, rule ID, and suggested fix. The plugin includes the public AuditorX checklist v1.0.0 for use before connecting an AuditorX account.
+The v0.2.0-beta.3 public beta contains two independent skills for App Router projects. Both use public profile 1.0.0. The v0.1.0 release contains review only.
 
-## Install in Codex
+| Task | Skill | Effect |
+| --- | --- | --- |
+| Plan a change | auditorx-nextjs-build | Returns the design, affected files and acceptance checks. A plan-only request stops before edits. |
+| Create, fix or refactor | auditorx-nextjs-build | Edits within the requested scope, checks the result and reports gaps. |
+| Review a diff | auditorx-nextjs-review | Reports verified issues and proposed fixes. |
 
-With Codex CLI and Git installed, run these commands to install from GitHub.
+## Try a local copy in Codex
+
+From the repository root in a clean Codex profile, run these commands. If you already have a GitHub marketplace named auditorx, use a separate test profile to avoid changing it.
+
+```sh
+codex plugin marketplace add .
+codex plugin add auditorx-nextjs@auditorx
+```
+
+Start a new Codex session in your Next.js project. Choose one of these prompts.
+
+> $auditorx-nextjs:auditorx-nextjs-build Plan a product selector that remains correct when users switch categories quickly. Leave files unchanged.
+
+> $auditorx-nextjs:auditorx-nextjs-build Fix the order form so a failed save preserves the draft. Add a regression test and check the resulting diff.
+
+> $auditorx-nextjs:auditorx-nextjs-review Review my staged Next.js changes. Report findings with file, line, rule ID and a concrete fix. Leave the code as-is.
+
+## Try a local copy in Claude Code
+
+Use a separate test profile if the auditorx marketplace is already configured. From the repository root, run the following in PowerShell. Use `"$PWD"` instead of `(Get-Location).Path` in a POSIX shell.
+
+```powershell
+claude plugin marketplace add (Get-Location).Path
+claude plugin install auditorx-nextjs@auditorx
+claude plugin details auditorx-nextjs@auditorx
+```
+
+Open a new Claude Code session in your Next.js project. Try one request at a time.
+
+```text
+/auditorx-nextjs:auditorx-nextjs-build Plan an order form with recoverable failures. Do not edit files.
+/auditorx-nextjs:auditorx-nextjs-build Fix the failed save so users can retry without losing their draft. Add a regression test.
+/auditorx-nextjs:auditorx-nextjs-review Review the staged diff. Give changed lines, impact and a test. Leave files unchanged.
+```
+
+To install from GitHub on a clean profile, run these commands. The v0.1.0 tag supports Codex only.
+
+```text
+claude plugin marketplace add thananan-ipx/AuditorX
+claude plugin install auditorx-nextjs@auditorx
+```
+
+For a project-only trial without the plugin, place each full [skill folder](skills) under `.claude/skills/` and use `/auditorx-nextjs-build` or `/auditorx-nextjs-review`. Choose one installation method to avoid duplicate discovery. Remove copied folders to undo a manual install. For the marketplace method, run `claude plugin uninstall auditorx-nextjs@auditorx`. Remove the marketplace with `claude plugin marketplace remove auditorx` only if it is no longer needed.
+
+See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces) for distribution options. Local installation and skill inventory were checked with Claude Code 2.1.348. The [paired trial](../../benchmarks/orders/comparison-beta3.md) tested explicit skill instructions in Claude Code and Codex.
+
+Install the published Codex package
+
+The default branch supplies the public package. Check the installed version before requesting Build.
 
 ```sh
 codex plugin marketplace add thananan-ipx/AuditorX
 codex plugin add auditorx-nextjs@auditorx
 ```
 
-In a local checkout of this package, use `codex plugin marketplace add .` from the repository root, followed by the same install command. You can also select AuditorX Next.js in `/plugins` after adding the marketplace.
+## Maintaining the public rules
 
-Start a new Codex session in your Next.js project and enter this prompt.
+The editable checklist and standards are in [the review references](skills/auditorx-nextjs-review/references). Run `node scripts/check-skills.mjs --sync` from the repository root after editing those files. Commit both copies together. Run `node scripts/check-skills.mjs` without arguments to check for drift. Neither installed skill needs its sibling. See [Order Lab](../../benchmarks/orders/README.md) for the independent tests.
 
-> $auditorx-nextjs:auditorx-nextjs-review Review my staged Next.js changes. Report findings with file, line, rule ID, and a concrete fix. Leave the code as-is.
-
-## Try the example diff
+Try the example diff
 
 Open the AuditorX checkout in Codex or download [the example diff](examples/catalog-picker.diff) to your working directory. Ask Codex to review the diff without applying it.
 
