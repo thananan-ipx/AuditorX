@@ -1,0 +1,9 @@
+{
+  "name": "auditorx-nextjs",
+  "version": "0.2.0-beta.3",
+  "description": "Plan, build and review Next.js App Router changes using the public AuditorX checklist.",
+  "author": {
+    "name": "AuditorX"
+  },
+  "repository": "https://github.com/thananan-ipx/AuditorX"
+}

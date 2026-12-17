@@ -1,0 +1,14 @@
+{
+  "name": "auditorx",
+  "metadata": {
+    "description": "Public code quality skills for planning, building and reviewing Next.js projects."
+  },
+  "owner": { "name": "AuditorX" },
+  "plugins": [
+    {
+      "name": "auditorx-nextjs",
+      "source": "./plugins/auditorx-nextjs",
+      "description": "Plan, build and review Next.js App Router changes using the public AuditorX checklist."
+    }
+  ]
+}
