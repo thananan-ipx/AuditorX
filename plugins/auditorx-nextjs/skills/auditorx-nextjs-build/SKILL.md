@@ -1,30 +1,28 @@
 ---
 name: auditorx-nextjs-build
-description: Plan or implement Next.js App Router changes, including async UI, forms, account switching and data loading. Exclude diff-only reviews and unrelated writing.
+description: Plan or implement Next.js App Router features and repairs, including async data, account switching, forms and filters. Exclude diff-only reviews and unrelated tasks.
 ---
 
 # Next.js build
 
-Start with the target file and the owning package. Respect project instructions, the installed version and nearby tests. For plans, describe ownership, risks, files and observable tests without editing. For diff-only requests use the auditorx-nextjs-review skill.
+Read the target file first. Respect project instructions and the owning package. For plans, give boundaries, files, risks and observable tests without edits. For diff-only reviews use auditorx-nextjs-review.
 
-## Find the missing behavior
+## Data ownership comes before UI
 
-Map each requested outcome to existing code first. A control that already lists and selects accounts satisfies the switching UI requirement. Keep working controls, labels and markup intact unless the user asks for a design change. Look for the data error that makes a working feature appear broken.
+For scoped lists, distinguish records owned by a selection from the options in the selector. รายการของบัญชีหมายถึงข้อมูลภายใต้บัญชีนั้น แยกจากรายชื่อบัญชีในเมนู. When switching already works in the UI, preserve it. Check whether the displayed records can come from a previous selection. Renaming a label or adding a second account list cannot fix that failure.
 
-### Verify async writes before declaring success
+For any change of context (tenant, account, category, query), work **backwards from the rendered collection**:
 
-When a selection changes which data is visible, inspect the read function in isolation. In your verification quote the exact success write and the condition that dominates it. If there is no such condition, say "unguarded". Check error and cleanup separately. A check in catch or finally cannot protect a write in try.
+1. Identify the state supplying the rows. Find every setter of that state. Ignore resets for the moment. Locate the function that **publishes fetched data** after parsing a response.
+2. Read that function alone again, from the request start through cleanup. Compare all three paths: success, error, finalization. Copy the exact statement that stores the successful result and identify its enclosing condition. Never assume a condition on another line protects this one.
+3. Simulate A starting, B starting, B resolving, A resolving. If the last write can replace B, repair that write in the data loader. A disabled selector, a reset on switch, and a guarded error handler cannot prevent it. Preserve existing authorization checks.
+4. If a sibling path already compares a local request token with the live token, reuse its exact condition **inside the same function** on each unprotected stale write. An early return before publishing is also valid. Verify lexical scope. Never use a token declared in another callback. If a library already guarantees freshness, preserve it.
 
-For example, after switching from A to B, let B complete first. If A can still run `applyRows(rows)`, the view can show A under B. Reuse the existing request identity comparison at the success write. Do not invent a second counter or rebuild the selector. Clearing state at the start of B does not invalidate a later write. Keep authorization at the trusted boundary.
+For a structured proposal, include the original success statement, its actual guard or “unguarded”, and the post-change condition in verification. Reject your own proposal if replaying A after B would still replace B. Keep working controls unchanged.
 
-A no-change conclusion needs evidence from the original source for each relevant path. Never infer a guard from a variable name or a neighboring branch.
+## Deliver a minimal change
 
-Preserve draft edits across background refresh. Distinguish a reload from an account change. Ask before retaining data on a device. For failed saves, distinguish refusal, uncertain completion and successful commit. Reuse an operation ID only for identical retries.
-
-## Make the smallest verifiable change
-
-- Prefer a single edit at the first incorrect decision. For structured patches, copy only the shortest unique changed statement from the original snapshot, excluding indentation where possible. Verify every before string occurs exactly once and edits are disjoint. Never retype an unchanged JSX block.
-- Check existing lint conventions. Avoid synchronous state resets inside effects when values can be derived or reset at the event boundary.
-- Test the failing sequence and the normal path. Include late failures as well as successes. Run relevant checks when allowed. Preserve user edits. No implicit install, commit, push or deployment.
-- Use the [public profile](references/public-profile.json) for rule IDs and only relevant [standards](references/engineering-standards.md) sections as needed. Skip broad scans, lockfiles and repeated reads. Never upload code by default. On request use get_nextjs_standards with {"profile":"public"}. Fall back to bundled rules on failure or incompatible profile or revision.
-- Report the cause, changed files, behavioral result, profile source and revision, rule IDs, checks run and remaining gaps.
+- Use the shortest unique source substring for each replacement. Copy verbatim without leading indentation where possible. Check uniqueness, non-overlap and scope. Avoid reformatting unrelated JSX.
+- Preserve drafts across refresh and isolate them by user. Ask before device persistence. Distinguish refusal from an unknown save outcome. Reuse identity for identical retries only. Avoid synchronous effect resets where an event or derived value suffices.
+- Consult the [public profile](references/public-profile.json) for IDs and only relevant [standards](references/engineering-standards.md) sections. Skip broad scans and lockfiles. No default uploads. On request use get_nextjs_standards with {"profile":"public"} and fall back to bundled rules on failure or incompatible profile or revision.
+- Check the normal path, delayed successes and delayed failures. Run permitted checks. Report cause, files, profile source and revision, rule IDs, tests and gaps. Preserve user work. No implicit install, commit, push or deployment.
