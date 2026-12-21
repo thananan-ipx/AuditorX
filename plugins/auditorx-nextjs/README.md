@@ -1,6 +1,6 @@
 # AuditorX Next.js skills
 
-The v0.2.0-beta.3 public beta contains two independent skills for App Router projects. Both use public profile 1.0.0. The v0.1.0 release contains review only.
+This v0.2.0-beta.4 development build contains two independent skills for App Router projects. Both use public profile 1.0.0. The v0.1.0 release contains review only.
 
 | Task | Skill | Effect |
 | --- | --- | --- |

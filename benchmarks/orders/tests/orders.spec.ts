@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 async function chooseAccount(page: Page, name: "North" | "South" | "Viewer") {
   const header = page.locator("header");
   const select = header.getByRole("combobox", {
-    name: /^(demo|switch|current) account$/i,
+    name: /^(demo|switch|current|active) account$/i,
   });
   const button = header.getByRole("button", { name, exact: true });
   await expect(select.or(button)).toBeVisible();

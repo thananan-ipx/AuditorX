@@ -1,6 +1,6 @@
 {
   "name": "auditorx-nextjs",
-  "version": "0.2.0-beta.3",
+  "version": "0.2.0-beta.4",
   "description": "Plan, build and review Next.js App Router changes using the public AuditorX checklist.",
   "skills": "./skills/",
   "interface": {

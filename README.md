@@ -9,6 +9,8 @@
 | Review | Beta | Check a staged diff for regressions. Ask for a location, impact, fix and test. |
 | Build | Experimental | Start with a plan. Use a separate branch for edits and verify the diff before merging. |
 
+[คู่มือเดโมภาษาไทย](docs/nextjs-launch-th.md) · [ตัวอย่างจำลองแบบออฟไลน์](docs/nextjs-demo-th.html) (download and open locally)
+
 ## Quick start
 
 Choose your CLI. The GitHub commands below follow the default branch. To keep this exact beta, extract the ZIP to a permanent folder and follow its README. If a marketplace named `auditorx` already exists, use a separate test profile.

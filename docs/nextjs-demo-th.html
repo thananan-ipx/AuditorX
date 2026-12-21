@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="th">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AuditorX • Next.js Review Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #10151e;
+      color: #f3f7fc;
+      font:
+        17px/1.55 "Segoe UI",
+        Tahoma,
+        sans-serif;
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 5vh 5vw;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    b {
+      font-size: 21px;
+      letter-spacing: -0.4px;
+    }
+    b span,
+    a,
+    em {
+      color: #69e7ca;
+    }
+    small {
+      font: 13px monospace;
+      color: #b3bfce;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      line-height: 1.35;
+      margin: 5vh 0 12px;
+      letter-spacing: -0.7px;
+    }
+    p {
+      margin: 0;
+      color: #b9c4d4;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    article {
+      background: #192231;
+      border: 1px solid #344158;
+      border-radius: 18px;
+      padding: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    .result {
+      font-size: 23px;
+      font-weight: 600;
+      margin: 12px 0;
+      min-height: 40px;
+    }
+    .bad {
+      color: #ffa892;
+    }
+    .good {
+      color: #69e7ca;
+    }
+    button {
+      background: #69e7ca;
+      padding: 10px 20px;
+      font: inherit;
+      font-weight: bold;
+      border: 0;
+      border-radius: 10px;
+      color: #092622;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    code {
+      color: #bfceff;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    aside {
+      border-left: 3px solid #69e7ca;
+      padding-left: 18px;
+      margin: 30px 0;
+    }
+    em {
+      font-style: normal;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 14px;
+    }
+    #log {
+      min-height: 1.8em;
+      color: #d8e4f2;
+      margin-top: 14px;
+    }
+    a {
+      text-underline-offset: 4px;
+    }
+    @media (max-width: 650px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 15px;
+      }
+      main {
+        padding: 24px 5vw;
+      }
+      h1 {
+        margin-top: 24px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>Auditor<span>X</span></b
+      ><small>NEXT.JS APP ROUTER / REVIEW DEMO</small>
+    </header>
+    <h1>เลือก Games แล้วทำไมยังเห็นหนังสือ?</h1>
+    <p>
+      ลองสลับจาก Books ไป Games ตอนที่ข้อมูลหนังสือยังโหลดอยู่ แล้วดูผลเมื่อคำขอแรกกลับมาช้ากว่า
+    </p>
+    <section>
+      <article>
+        <h2>ก่อนแก้</h2>
+        <p>หมวดที่เลือก · <em>—</em></p>
+        <div class="result">รอเริ่ม</div>
+        <code>setItems(data.items)</code>
+      </article>
+      <article>
+        <h2>หลังเพิ่มเงื่อนไข</h2>
+        <p>หมวดที่เลือก · <em>—</em></p>
+        <div class="result">รอเริ่ม</div>
+        <code>if (current) setItems(data.items)</code>
+      </article>
+    </section>
+    <button type="button">ลองสลับหมวด</button>
+    <div id="log" role="status">
+      คำขอ Books จะใช้เวลา 3 วินาที ส่วน Games ใช้เวลา 0.6 วินาที
+    </div>
+    <aside>
+      จุดที่ควรรีวิว ·
+      <a
+        href="https://github.com/thananan-ipx/AuditorX/blob/v0.2.0-beta.3/plugins/auditorx-nextjs/examples/catalog-picker.diff#L18"
+        >category-picker.tsx บรรทัด 13</a
+      >
+      <p>
+        ใน useEffect ให้ตั้ง current เป็น true สำหรับคำขอใหม่ และเปลี่ยนเป็น false ใน
+        cleanup ของคำขอเก่า เพื่อกันผลลัพธ์ที่หมดอายุ ทดสอบโดยให้ Games ตอบก่อน
+        แล้วเช็กอีกครั้งหลัง Books ตอบว่าหน้ายังแสดงเกมอยู่
+      </p>
+    </aside>
+    <footer>
+      <p>เดโมจำลองในเครื่อง · ไม่ได้เรียก AI หรือส่งโค้ด</p>
+      <a href="https://github.com/thananan-ipx/AuditorX#quick-start"
+        >ลองรีวิวจริงกับ Codex หรือ Claude Code ↗</a
+      >
+    </footer>
+  </main>
+  <script>
+    const button = document.querySelector("button"),
+      log = document.querySelector("#log");
+    const outputs = document.querySelectorAll(".result");
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    let cleanup = () => {};
+    function select(category, delay) {
+      cleanup();
+      let current = true;
+      cleanup = () => {
+        current = false;
+      };
+      document
+        .querySelectorAll("em")
+        .forEach((el) => (el.textContent = category));
+      return wait(delay).then(() => {
+        const title =
+          category === "Books" ? "📚 หนังสือ · Atlas" : "🎮 เกม · Orbit";
+        outputs[0].textContent = title;
+        if (current) outputs[1].textContent = title;
+      });
+    }
+    button.onclick = async () => {
+      button.disabled = true;
+      outputs.forEach((el) => {
+        el.className = "result";
+        el.textContent = "กำลังโหลด…";
+      });
+      log.textContent = "1 / 3 · เริ่มโหลด Books";
+      const books = select("Books", 3000);
+      await wait(450);
+      log.textContent = "2 / 3 · สลับเป็น Games ระหว่างที่ Books ยังไม่ตอบ";
+      await select("Games", 600);
+      log.textContent = "3 / 3 · Games ตอบก่อน ทั้งสองฝั่งยังแสดงถูกต้อง";
+      await books;
+      outputs[0].classList.add("bad");
+      outputs[1].classList.add("good");
+      log.textContent = "Books ตอบทีหลัง · ฝั่งซ้ายแสดงผิดหมวด ฝั่งขวายังแสดง Games";
+      button.disabled = false;
+      button.textContent = "เล่นซ้ำ";
+    };
+  </script>
+</html>
