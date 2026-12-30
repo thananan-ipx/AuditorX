@@ -27,7 +27,7 @@ try {
         throw 'Installed version or state differs from the manifest'
     }
     $details = Invoke-ClaudeCheck plugin details $id | Out-String
-    foreach ($mode in 'build','review') {
+    foreach ($mode in 'build','review','architecture','testing','performance','refactor') {
         $name = "auditorx-nextjs-$mode"
         if (!$details.Contains($name)) { throw "Missing skill $name" }
         foreach ($file in 'SKILL.md','references/public-profile.json','references/engineering-standards.md') {
@@ -42,7 +42,7 @@ try {
     Invoke-ClaudeCheck plugin marketplace remove auditorx
     $remaining = Invoke-ClaudeCheck plugin list --json | Out-String | ConvertFrom-Json
     if ($remaining | Where-Object { $_.id -eq $id }) { throw 'Uninstall failed' }
-    Write-Output "Verified $id $($manifest.version) with both skills. Temporary profile $profileRoot"
+    Write-Output "Verified $id $($manifest.version) with six skills. Temporary profile $profileRoot"
 } finally {
     $env:CLAUDE_CONFIG_DIR = $previous
     $env:CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = $traffic

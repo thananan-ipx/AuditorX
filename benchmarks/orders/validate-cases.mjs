@@ -7,12 +7,20 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
+import { specialists, modes } from "./specialists.mjs";
 const prepare = fileURLToPath(new URL("./prepare.mjs", import.meta.url));
 const root = mkdtempSync(join(tmpdir(), "order-checks-"));
 const tasks = new Map();
 const git = (cwd, ...args) =>
   execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-for (const [kind, count] of Object.entries({ R: 7, C: 7, B: 4, P: 2, N: 2 })) {
+for (const [kind, count] of Object.entries({
+  R: 7,
+  C: 7,
+  B: 4,
+  P: 2,
+  N: 2,
+  ...Object.fromEntries(Object.keys(modes).map((k) => [k, 7])),
+})) {
   for (let n = 1; n <= count; n++) {
     const id = kind + "0" + n;
     const cwd = execFileSync(process.execPath, [prepare, id], {
@@ -27,6 +35,25 @@ for (const [kind, count] of Object.entries({ R: 7, C: 7, B: 4, P: 2, N: 2 })) {
     );
     assert.equal(git(cwd, "diff", "--name-only"), "");
     git(cwd, "diff", "--cached", "--check");
+    if (kind in modes) {
+      const entry = specialists.get(id);
+      assert.equal(entry.skill, "auditorx-nextjs-" + modes[kind]);
+      assert.ok(entry.criteria.trim() && entry.prompt.trim());
+      assert.ok(!entry.prompt.includes(entry.criteria));
+      const paths = git(cwd, "ls-files").split("\n");
+      assert.ok(
+        paths.includes("playwright.config.ts") &&
+          paths.includes("app/page.tsx"),
+      );
+      assert.ok(
+        !paths.some(
+          (path) =>
+            path.startsWith("tests/") ||
+            path.includes("specialists") ||
+            path.includes("SKILL.md"),
+        ),
+      );
+    }
     tasks.set(id, cwd);
   }
 }
@@ -113,6 +140,47 @@ for (const kind of ["R", "C"]) {
   assert.equal(mutated.status, fault ? 0 : 1);
   if (!fault) assert.match(mutated.stdout, /ERR_ASSERTION/);
 }
+// Exercise both proposal formats without evaluating any generated code.
+const renderer = fileURLToPath(new URL("./render-patch.mjs", import.meta.url));
+const proposal = join(root, "proposal.json");
+const pageEdit = {
+  before: "function Editor(",
+  after: "function RenamedEditor(",
+};
+const changePage = { ...pageEdit, file: "app/page.tsx" };
+const createEditor = {
+  file: "app/Editor.tsx",
+  before: "",
+  after: "export const example = 1;",
+};
+function render(edits, ...args) {
+  writeFileSync(proposal, JSON.stringify({ edits }));
+  return spawnSync(
+    process.execPath,
+    [renderer, tasks.get("F01"), proposal, ...args],
+    { encoding: "utf8" },
+  );
+}
+const legacy = render([pageEdit]);
+assert.equal(legacy.status, 0);
+assert.match(legacy.stdout, /function RenamedEditor/);
+const split = render([changePage, createEditor], "--refactor");
+assert.equal(split.status, 0);
+assert.deepEqual(JSON.parse(split.stdout), {
+  "app/page.tsx": legacy.stdout,
+  "app/Editor.tsx": createEditor.after,
+});
+for (const invalid of [
+  [changePage, changePage],
+  [{ ...changePage, file: "../other.ts" }],
+  [{ ...changePage, before: "not in the input" }],
+  [{ ...changePage, before: "const " }],
+  [{ ...createEditor, before: "overwrite" }],
+]) {
+  assert.notEqual(render(invalid, "--refactor").status, 0);
+}
+assert.equal(tasks.size, 50);
+assert.equal(new Set([...specialists.values()].map((t) => t.prompt)).size, 28);
 console.log(
-  "Verified 22 task layouts, seven paired diffs and behavioral probes for 01, 05 and 07.",
+  "Verified 50 task layouts, seven paired diffs and behavioral probes for 01, 05 and 07.",
 );

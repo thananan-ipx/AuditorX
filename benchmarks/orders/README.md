@@ -52,7 +52,7 @@ Each invocation creates a new standalone Git repository under the OS temporary d
 4. After a build attempt, inspect the changes before executing code. In an isolated copy, restore the trusted tests and Playwright config from this folder. Run lint, typecheck, production build and the targeted test, for example `npm test -- -g B02`. Then run the whole suite. Record any unrelated regression. A tooling error is an invalid run.
 5. Report counts separately by client, prompt language and arm. Keep raw logs local. Do not infer adoption, reliability or an improvement from one pair. Temporary workspaces remain available for inspection until removed by the operator.
 
-For the clean reference, use `npm test -- --repeat-each=3`. To check that the evaluator detects regressions, grade each unmodified B input as above. Its own targeted test must fail for the intended behavioral reason. The C04 implementation matches the reference. Run `node validate-cases.mjs` to check all 22 layouts, seven pairs and behavioral probes for pairs 01, 05 and 07.
+For the clean reference, use `npm test -- --repeat-each=3`. To check that the evaluator detects regressions, grade each unmodified B input as above. Its own targeted test must fail for the intended behavioral reason. The C04 implementation matches the reference. Run `node validate-cases.mjs` to check all 50 layouts, seven pairs and behavioral probes for pairs 01, 05 and 07.
 
 [Read the initial pilot results](pilot.md).
 
@@ -85,24 +85,45 @@ node render-patch.mjs $codexTrial.workspace $codexTrial.result
 
 Claude has only Read in baseline and guided trials and uses strict MCP configuration. Codex runs in a read-only sandbox with user configuration ignored. Use the separate auto arm to test routing. Results are written beside the task directory, never applied automatically. Inspect each patch before using the [independent grader](build-pilot.md). Record model, CLI version and observed results separately for each arm. Dry runs and mock responses cannot count as model passes.
 
-## Repeat the beta.3 matrix
+## Specialist tasks for v0.3.0
+
+[Development checks and token experiment](pilot-0.3.0.md)
+
+The 22 original tasks are joined by seven tasks per specialist. A covers architecture, T testing, E performance and F refactoring. All 28 use the same working order desk and Playwright configuration. Tests, task IDs and grading criteria stay outside the model workspace. Run `node validate-cases.mjs` to check preparation. This is not a model score.
+
+```sh
+node prepare.mjs T01
+node prepare.mjs T01 --prompt
+node prepare.mjs T01 --skill
+node prepare.mjs T01 --criteria
+```
+
+The first command creates an isolated project. Keep criteria with the grader. The [case catalogue](specialists.json) contains the prompts and required behavior. Grade task success separately from auto-selection. Require all stated criteria and evidence in the fixture. Reject unsupported claims, unrelated changes and invented measurements.
+
+- A and E require a grounded design or experiment, the relevant trade-off and a falsifiable check. No edits.
+- T requires an executable spec. Inspect it before placing it in a disposable lab under tests. Require a green reference run and a targeted red run for the intended reason. For T01 the evaluator can copy `t01.reference.ts` to `tests/t01.spec.ts` in a separate lab to calibrate the check. To plant the fault remove the page reset in the filter handler only and rebuild before rerunning.
+- F requires exact, disjoint edits. Run `node render-patch.mjs <workspace> <proposal.json> --refactor` for a JSON map of reviewed paths to proposed file contents. A failed match or invalid file fails the trial. Inspect the proposed files before copying them into a disposable lab and run lint, typecheck, build and the reference tests. Verify the requested extraction and preserved contracts manually.
+
+## Compare all 50 cases
 
 [Results and limitations](comparison-beta3.md) · [Trial data](comparison-beta3.csv)
 
-`./compare.ps1` prints 128 unique IDs offline. To run them, use a fresh private directory outside this checkout. Resuming a directory skips completed records. Use a new directory after changing a model, skill or fixture. The runner is sequential. Parallel sessions affect elapsed time.
+`./compare.ps1` prints 248 unique IDs offline. Use `-CoreOnly` for the original 128 trial IDs with the current skills. To run them, use a fresh private directory outside this checkout. Resuming a directory skips completed records. Use a new directory after changing a model, skill or fixture. The runner is sequential. Parallel sessions affect elapsed time.
 
 ```powershell
 $out = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 ./compare.ps1 -OutputDirectory $out -Run
 ```
 
-Each client gets 22 baseline and 22 guided tasks, with two extra repetitions per arm on B01, B03, R04 and R05. Four auto trials install both project skills without naming either in the prompt. B03 and P01 expect Build, R04 expects Review and N02 expects neither. Claude exposes Read plus Skill in auto mode. A Skill call is evidence of selection. Codex evidence is a successful command returning a matching skill header. Neither signal proves every instruction was followed. These checks use project directories, separate from marketplace install tests.
+Each client gets 50 baseline and 50 guided tasks, with two extra repetitions per arm on B01, B03, R04 and R05. Eight auto trials install all six project skills without naming one in the prompt. A01, T01, E01 and F01 expect their respective specialists. B03 and P01 expect Build, R04 expects Review and N02 expects neither. Claude exposes Read plus Skill in auto mode. A Skill call is evidence of selection. Codex evidence is a successful command returning a matching skill header. Neither signal proves every instruction was followed. These checks use project directories, separate from marketplace install tests.
 
 Use `-CodexModel` on the single-trial runner to select a model available to your account. It defaults to the model requested for this study. Trial output includes file paths and local logs. Keep those private. Record aggregate usage with cached input included once. Claude input includes creation, read and ordinary input tokens. Codex reports inclusive input and a cached subset. Counts include repeated context. They are unsuitable for direct billing comparisons.
 
-For the separate B03 experiment run `./claude-trial.ps1 -Case B03 -Client codex -Arm inline -Run` or substitute `claude`, three times each. This arm sends the synthetic manifest, target file, Build instructions and profile up front. It is excluded from the 128 trials.
+For a single specialist trial with a fixed synthetic snapshot use `./claude-trial.ps1 -Case E02 -Arm inline -Client codex -Run`. This includes the chosen skill, package manifest, page, model, desk and catalog routes and Playwright config. Compare with `-Arm guided` using the same client and criteria. Report counts separately by client. This is an optional lab experiment and does not change installed client defaults.
 
-### Grade reviewed proposals
+For the separate B03 experiment run `./claude-trial.ps1 -Case B03 -Client codex -Arm inline -Run` or substitute `claude`, three times each. This arm sends the synthetic manifest, target file, Build instructions and profile up front. It is excluded from the comparison matrix.
+
+### Grade reviewed Build proposals
 
 Render each proposal with `node render-patch.mjs` and check the exit code. Keep only successful renders as UTF-8 files named after the trial ID plus `.tsx`. Count any failed render as an application failure. Inspect all edits before executing anything. Use a disposable standalone copy of this lab with dependencies installed, no secrets and network access disabled during grading. In that copy run the following commands.
 

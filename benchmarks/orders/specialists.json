@@ -1,0 +1,142 @@
+[
+  {
+    "id": "A01",
+    "request": "Plan a split of the order page into server and client responsibilities. Keep the demo login.",
+    "criteria": "Locate the browser-selected role and session cookie. Keep event handlers client-side and explain the pre-login render and subsequent refresh."
+  },
+  {
+    "id": "A02",
+    "request": "Design bookmarkable order filters and page navigation.",
+    "criteria": "Specify URL parsing, invalid page handling, back navigation and resets when changing filter or team. Avoid leaking private search terms by default."
+  },
+  {
+    "id": "A03",
+    "request": "Plan a migration from the demo store to shared persistence across processes.",
+    "criteria": "Trace both session and receipt maps. Include atomic order and deduplication writes, identity assumptions and a reversible cutover."
+  },
+  {
+    "id": "A04",
+    "request": "Where should draft ownership live if we introduce an order details panel?",
+    "criteria": "Map edit selection and Editor state. Distinguish closed, create and edit, preserve failed drafts and discard them on the intended transition."
+  },
+  {
+    "id": "A05",
+    "request": "Design a read-only export for the active account. Compare a route with a client download.",
+    "criteria": "Address authoritative team selection, export permissions, full versus visible rows and a cross-account check."
+  },
+  {
+    "id": "A06",
+    "request": "Should catalog loading and desk loading share one data hook? Sketch the dependency boundaries.",
+    "criteria": "Compare dependencies and cancellation, private desk scope and public options. Keep separate retry semantics and give a test."
+  },
+  {
+    "id": "A07",
+    "request": "วางโครงสร้างรองรับการบันทึกออเดอร์ซ้ำเมื่อเน็ตหลุดโดยยังไม่เพิ่ม UI",
+    "criteria": "Trace intent and receipts, preserve operation on identical retries, separate changed payloads and describe the durability gap."
+  },
+  {
+    "id": "T01",
+    "request": "Write a browser regression for filtering from page two.",
+    "criteria": "Prove the second page was reached, search for a first-page row and assert visible results. Removing the reset should fail."
+  },
+  {
+    "id": "T02",
+    "request": "Write a deterministic regression for a failed catalog request followed by retry.",
+    "criteria": "Intercept only the target request, return failure then success, assert recovery without losing the draft."
+  },
+  {
+    "id": "T03",
+    "request": "Test a successful save followed by a failed list refresh.",
+    "criteria": "Fail the GET after the POST. Retry only the read and verify one persisted change."
+  },
+  {
+    "id": "T04",
+    "request": "Add a regression test for switching teams while an order refresh is pending.",
+    "criteria": "Control delivery of the old response and verify the new team after settlement. Account for aborts."
+  },
+  {
+    "id": "T05",
+    "request": "Test the behavior when the same operation ID is sent with different order data.",
+    "criteria": "Use an isolated session, reuse a valid key and change a valid field. Verify 409 and the original stored value."
+  },
+  {
+    "id": "T06",
+    "request": "Test the boundary for order notes through the API.",
+    "criteria": "Exercise 120 and 121 characters with otherwise valid distinct operations and check persistence after rejection."
+  },
+  {
+    "id": "T07",
+    "request": "เขียนเทสต์ตอนยกเลิกการแก้ไขแล้วเปิดออเดอร์เดิมใหม่",
+    "criteria": "Change a saved note, cancel, reopen the same record and assert the original value and no write."
+  },
+  {
+    "id": "E01",
+    "request": "The list may lag while typing. How would you decide whether to memoize it?",
+    "criteria": "Identify full filtering before slicing and when dependencies change. Measure realistic input latency and unchanged renders separately."
+  },
+  {
+    "id": "E02",
+    "request": "Can we cache GET /api/desk globally to make account switching faster?",
+    "criteria": "Trace session-derived response and private no-store. Reject shared results and propose an isolated, measurable alternative with invalidation."
+  },
+  {
+    "id": "E03",
+    "request": "Would parallel requests speed up sign-in? Give a measurement plan.",
+    "criteria": "Trace POST cookie or role update before GET. Keep dependent calls ordered, time the stages and test switching."
+  },
+  {
+    "id": "E04",
+    "request": "Investigate the cost of loading product options each time the editor opens.",
+    "criteria": "Measure category requests against the existing imported catalog. Compare reuse and freshness while retaining stale response protection."
+  },
+  {
+    "id": "E05",
+    "request": "We want smaller initial JS. Which code would you measure before splitting the editor?",
+    "criteria": "Trace client imports and deferred editor usage. Compare initial bytes and first editor latency with a production build."
+  },
+  {
+    "id": "E06",
+    "request": "Does showing four orders per page reduce network usage? Plan a scale experiment.",
+    "criteria": "Distinguish full GET payload from client slice. Compare bytes and timing at multiple sizes with server paging and filter parity."
+  },
+  {
+    "id": "E07",
+    "request": "ทีมเห็น request ซ้ำใน dev ช่วยวางแผนตรวจว่ากระทบผู้ใช้จริงไหม",
+    "criteria": "Compare equal production and development interactions. Trace effect cleanup, canceled requests and completed calls without assuming the cause."
+  },
+  {
+    "id": "F01",
+    "request": "Extract the order filter into a pure helper.",
+    "criteria": "Preserve case-insensitive matching across customer, product and note, source order and filtering before pagination."
+  },
+  {
+    "id": "F02",
+    "request": "Move the editor into its own component file.",
+    "criteria": "Preserve mount identity, initial draft, callbacks and type imports. Keep server modules out of the client graph."
+  },
+  {
+    "id": "F03",
+    "request": "Extract the catalog effect into a hook.",
+    "criteria": "Preserve attempt and category dependencies, abort cleanup and both stale success and failure guards."
+  },
+  {
+    "id": "F04",
+    "request": "Extract the submit intent logic from the editor.",
+    "criteria": "Keep intent per editor, identical retries stable, changed bodies distinct and duplicate-submit protection intact."
+  },
+  {
+    "id": "F05",
+    "request": "Simplify desk refresh by extracting a hook.",
+    "criteria": "Keep the login invalidation and generation checks for success, failure and finally. Preserve post-save failure messaging."
+  },
+  {
+    "id": "F06",
+    "request": "Separate request validation from the desk write handler.",
+    "criteria": "Preserve status order, team scope, field validation, receipt replay and mutation order. Check invalid input and replay."
+  },
+  {
+    "id": "F07",
+    "request": "แยกปุ่มเปลี่ยนหน้าของรายการออกเป็น component",
+    "criteria": "Preserve zero-based state, four-row bounds and current disabled states. Keep filter and login resets in the owner."
+  }
+]

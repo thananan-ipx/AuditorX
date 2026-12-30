@@ -1,0 +1,46 @@
+{
+  "profile": "public",
+  "revision": "1.0.0",
+  "framework": "Next.js App Router",
+  "rules": [
+    {
+      "id": "project-conventions",
+      "guidance": "Check the installed Next.js version and the repository's routing, lint, and test conventions before changing code. Follow the installed version's documentation where APIs differ.",
+      "reference": "https://nextjs.org/docs/app/getting-started/project-structure"
+    },
+    {
+      "id": "feature-boundaries",
+      "guidance": "Keep route entry points focused on routing and composition. Co-locate domain UI and data access with their owning feature according to the project's existing structure. Keep shared utilities independent of feature internals and reuse established API types.",
+      "reference": "https://nextjs.org/docs/app/getting-started/project-structure"
+    },
+    {
+      "id": "server-client-boundaries",
+      "guidance": "Keep route components on the server by default. Add a small Client Component for interactivity and browser APIs. Read private configuration and credentials on the server, and pass only the data the client needs.",
+      "reference": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+    },
+    {
+      "id": "request-lifecycle",
+      "guidance": "Fetch data needed for the initial render on the server where practical. For interactive requests, key state by the current selection and account when relevant. Cancel superseded requests and ensure a late response cannot replace the current view.",
+      "reference": "https://nextjs.org/docs/app/getting-started/fetching-data"
+    },
+    {
+      "id": "data-access",
+      "guidance": "Validate incoming data at server boundaries. Check session and resource permissions on each protected read or write, including Route Handlers and Server Actions. Keep user-specific data scoped to that user when selecting a caching strategy.",
+      "reference": "https://nextjs.org/docs/app/guides/data-security"
+    },
+    {
+      "id": "visible-feedback",
+      "guidance": "Give users distinct loading, empty, and error states. Keep labels and validation feedback accessible. During a form submission, prevent duplicate requests and preserve user input when a recoverable error occurs.",
+      "reference": "https://nextjs.org/docs/app/getting-started/error-handling"
+    },
+    {
+      "id": "regression-tests",
+      "guidance": "Use the project's test runner to verify the changed behavior. For async selectors, test that an old response arriving late cannot overwrite the current choice. For a user-facing workflow, cover its main path and a relevant failure path in the browser suite.",
+      "reference": "https://nextjs.org/docs/app/guides/testing"
+    }
+  ],
+  "checks": [
+    "Run the repository's configured lint and type checks.",
+    "Run affected tests and the browser suite when a user workflow changes."
+  ]
+}

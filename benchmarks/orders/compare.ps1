@@ -6,6 +6,7 @@ param(
     [string]$Claude='claude',
     [string]$OutputDirectory,
     [string]$CodexModel='gpt-5.6-luna',
+    [switch]$CoreOnly,
     [switch]$Run
 )
 $ErrorActionPreference='Stop'
@@ -15,10 +16,14 @@ if($Run){
 }
 foreach($tool in 'claude','codex'){
     if($Client -ne 'both' -and $tool -ne $Client){continue}
-    foreach($id in 'B03','B01','B02','B04','R01','C01','R02','C02','R03','C03','R04','C04','R05','C05','R06','C06','R07','C07','P01','P02','N01','N02'){
+    $ids=@('B03','B01','B02','B04','R01','C01','R02','C02','R03','C03','R04','C04','R05','C05','R06','C06','R07','C07','P01','P02','N01','N02')
+    if (!$CoreOnly) {
+        $ids += (Get-Content "$PSScriptRoot/specialists.json" -Raw | ConvertFrom-Json).id
+    }
+    foreach($id in $ids){
         $arms=@('guided-1','baseline-1')
         if($id -in 'B03','B01','R04','R05'){$arms+='baseline-2','guided-2','baseline-3','guided-3'}
-        if($id -in 'P01','R04','N02','B03'){$arms+='auto-1'}
+        if($id -in 'P01','R04','N02','B03','A01','T01','E01','F01'){$arms+='auto-1'}
         foreach($label in $arms){
             $key="$tool-$id-$label"
             if(!$Run){$key;continue}

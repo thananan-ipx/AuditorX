@@ -1,12 +1,18 @@
 # AuditorX Next.js skills
 
-The v0.2.0 release contains two independent skills for App Router projects. Both use public profile 1.0.0. The v0.1.0 release contains review only.
+The v0.3.0 development build contains six independent skills for Next.js App Router. Each bundles public profile 1.0.0. The published v0.2.0 release contains Build and Review.
 
 | Task | Skill | Effect |
 | --- | --- | --- |
 | Plan a change | auditorx-nextjs-build | Returns the design, affected files and acceptance checks. A plan-only request stops before edits. |
-| Create, fix or refactor | auditorx-nextjs-build | Edits within the requested scope, checks the result and reports gaps. |
+| Create or fix | auditorx-nextjs-build | Edits within the requested scope, checks the result and reports gaps. |
 | Review a diff | auditorx-nextjs-review | Reports verified issues and proposed fixes. |
+| Design boundaries | auditorx-nextjs-architecture | Compares options and maps server, client and state ownership. |
+| Write or debug tests | auditorx-nextjs-testing | Defines a failure and verifies the regression. |
+| Diagnose slow paths | auditorx-nextjs-performance | Separates measurements from hypotheses. |
+| Restructure existing code | auditorx-nextjs-refactor | Preserves behavior and checks the focused diff. |
+
+Use one skill for the main task. For example, choose Build for a feature with tests and Testing for a standalone regression. Use Architecture for structural decisions and Performance for a measurement plan. For a staged diff use Review. The four specialists work locally without AuditorX MCP.
 
 ## Try a local copy in Codex
 
@@ -22,6 +28,13 @@ Start a new Codex session in your Next.js project. Choose one of these prompts.
 > $auditorx-nextjs:auditorx-nextjs-build Plan a product selector that remains correct when users switch categories quickly. Leave files unchanged.
 
 > $auditorx-nextjs:auditorx-nextjs-build Fix the order form so a failed save preserves the draft. Add a regression test and check the resulting diff.
+
+```text
+$auditorx-nextjs:auditorx-nextjs-architecture Compare state ownership options for order drafts. Design only.
+$auditorx-nextjs:auditorx-nextjs-testing Write a regression for filtering orders from page two.
+$auditorx-nextjs:auditorx-nextjs-performance Plan how to measure initial JS before splitting the order editor.
+$auditorx-nextjs:auditorx-nextjs-refactor Extract order filtering without changing search or pagination.
+```
 
 > $auditorx-nextjs:auditorx-nextjs-review Review my staged Next.js changes. Report findings with file, line, rule ID and a concrete fix. Leave the code as-is.
 
@@ -40,6 +53,10 @@ Open a new Claude Code session in your Next.js project. Try one request at a tim
 ```text
 /auditorx-nextjs:auditorx-nextjs-build Plan an order form with recoverable failures. Do not edit files.
 /auditorx-nextjs:auditorx-nextjs-build Fix the failed save so users can retry without losing their draft. Add a regression test.
+/auditorx-nextjs:auditorx-nextjs-architecture Compare state ownership options for order drafts. Design only.
+/auditorx-nextjs:auditorx-nextjs-testing Write a regression for filtering orders from page two.
+/auditorx-nextjs:auditorx-nextjs-performance Plan how to measure initial JS before splitting the order editor.
+/auditorx-nextjs:auditorx-nextjs-refactor Extract order filtering without changing search or pagination.
 /auditorx-nextjs:auditorx-nextjs-review Review the staged diff. Give changed lines, impact and a test. Leave files unchanged.
 ```
 
@@ -65,7 +82,7 @@ codex plugin add auditorx-nextjs@auditorx
 
 ## Maintaining the public rules
 
-The editable checklist and standards are in [the review references](skills/auditorx-nextjs-review/references). Run `node scripts/check-skills.mjs --sync` from the repository root after editing those files. Commit both copies together. Run `node scripts/check-skills.mjs` without arguments to check for drift. Neither installed skill needs its sibling. See [Order Lab](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/README.md) for the independent tests.
+The editable checklist and standards are in [the review references](skills/auditorx-nextjs-review/references). Run `node scripts/check-skills.mjs --sync` from the repository root after editing those files. Commit the synchronized copies together. Run `node scripts/check-skills.mjs` without arguments to check for drift. Each skill works independently. See [Order Lab](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/README.md) for the independent tests.
 
 Try the example diff
 
@@ -84,4 +101,4 @@ codex mcp add auditorx --url https://YOUR-AUDITORX-HOST/mcp
 codex mcp login auditorx
 ```
 
-Start a new Codex session after approving the connection with your AuditorX account. The skill requests `get_nextjs_standards` with `{"profile":"public"}` and falls back to its bundled copy when the tool is unavailable. To request a scan of selected files, include that in your prompt. The scan sends those files to the instance you configured.
+Start a new Codex session after approving the connection with your AuditorX account. The Review skill requests `get_nextjs_standards` with `{"profile":"public"}` and falls back to its bundled copy when the tool is unavailable. To request a scan of selected files, include that in your prompt. The scan sends those files to the instance you configured.

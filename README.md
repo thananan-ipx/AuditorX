@@ -16,6 +16,10 @@
 
 [Install for Codex](#codex) · [Install for Claude Code](#claude-code)
 
+### Try v0.3.0 from this checkout
+
+The development build adds **Architecture** for boundary decisions, **Testing** for regressions, **Performance** for measurement and **Refactor** for behavior-preserving changes. Follow the [local installation and examples](plugins/auditorx-nextjs/README.md). The published release remains v0.2.0.
+
 ## Demo — the request that finished last
 
 A shopper switches from Books to Games. Games appear briefly, then books replace them. In the [sample diff](plugins/auditorx-nextjs/examples/catalog-picker.diff#L18), line 13 of the new file calls `setItems` even when the shopper has moved on.

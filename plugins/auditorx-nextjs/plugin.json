@@ -1,15 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "auditorx-nextjs",
-  "version": "0.2.0",
-  "description": "Plan, build and review Next.js App Router changes using the public AuditorX checklist.",
+  "version": "0.3.0",
+  "description": "Design, build, review, test, optimize and refactor Next.js App Router projects with AuditorX.",
   "author": { "name": "AuditorX" },
   "repository": "https://github.com/thananan-ipx/AuditorX",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "AuditorX Next.js",
-        "shortDescription": "Plan, build and review Next.js App Router changes",
+        "shortDescription": "Six skills for Next.js App Router projects",
         "developerName": "AuditorX",
         "category": "Developer Tools"
       }

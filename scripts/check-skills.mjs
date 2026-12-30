@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { strict as assert } from "node:assert";
 
 const plugin = new URL("../plugins/auditorx-nextjs/", import.meta.url);
@@ -6,7 +6,18 @@ const read = (path) =>
   readFileSync(new URL(path, plugin), "utf8").replaceAll("\r\n", "\n");
 const json = (path) => JSON.parse(read(path));
 const review = "skills/auditorx-nextjs-review/references/";
-const build = "skills/auditorx-nextjs-build/references/";
+const modes = [
+  "build",
+  "review",
+  "architecture",
+  "testing",
+  "performance",
+  "refactor",
+];
+assert.deepEqual(
+  readdirSync(new URL("skills/", plugin)).sort(),
+  modes.map((m) => "auditorx-nextjs-" + m).sort(),
+);
 const sync = process.argv.includes("--sync");
 const profile = json(review + "public-profile.json");
 assert.equal(profile.profile, "public");
@@ -25,22 +36,30 @@ for (const { id, guidance } of profile.rules) {
     id,
   );
 }
-if (sync) mkdirSync(new URL(build, plugin), { recursive: true });
-for (const file of ["public-profile.json", "engineering-standards.md"]) {
-  const source = read(review + file);
-  if (sync) writeFileSync(new URL(build + file, plugin), source);
-  assert.ok(
-    read(build + file) === source,
-    file + " differs. Run node scripts/check-skills.mjs --sync",
-  );
-}
-for (const mode of ["build", "review"]) {
+for (const mode of modes) {
+  const build = "skills/auditorx-nextjs-" + mode + "/references/";
+  if (mode !== "review") {
+    if (sync) mkdirSync(new URL(build, plugin), { recursive: true });
+    for (const file of ["public-profile.json", "engineering-standards.md"]) {
+      const source = read(review + file);
+      if (sync) writeFileSync(new URL(build + file, plugin), source);
+      assert.ok(
+        read(build + file) === source,
+        file + " differs. Run node scripts/check-skills.mjs --sync",
+      );
+    }
+  }
   const name = "auditorx-nextjs-" + mode;
   const skill = read("skills/" + name + "/SKILL.md");
   assert.ok(skill.startsWith("---\nname: " + name + "\ndescription: "));
-  assert.ok(skill.includes(profile.revision), name + ": stale profile revision");
-  for (const id of ids)
-    assert.ok(skill.includes(id), name + ": missing quick reference " + id);
+  assert.ok(
+    skill.includes(profile.revision),
+    name + ": stale profile revision",
+  );
+  assert.ok(skill.split("\n")[2].length < 200, name + ": long discovery text");
+  if (["build", "review"].includes(mode))
+    for (const id of ids)
+      assert.ok(skill.includes(id), name + ": missing quick reference " + id);
   for (const file of ["public-profile.json", "engineering-standards.md"])
     assert.ok(
       skill.includes("](references/" + file + ")"),
@@ -73,7 +92,7 @@ for (const catalog of [codexCatalog, claudeCatalog]) {
     assert.equal(entry.description, manifest.description);
 }
 console.log(
-  "Build and review verified. Plugin " +
+  "Six skills verified. Plugin " +
     manifest.version +
     ", public " +
     profile.revision +

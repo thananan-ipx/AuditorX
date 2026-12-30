@@ -6,10 +6,24 @@ import { fileURLToPath } from "node:url";
 import { fixture } from "./review-fixtures.mjs";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { specialists } from "./specialists.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const id = process.argv[2];
-if (!/^(?:B0[1-4]|[RC]0[1-7]|[PN]0[12])$/.test(id))
-  throw Error("Expected B01-B04, R01-R07, C01-C07, P01-P02 or N01-N02");
+const specialist = specialists.get(id);
+if (specialist && process.argv[3]) {
+  const field = process.argv[3].slice(2);
+  if (
+    !["prompt", "criteria", "skill"].includes(field) ||
+    process.argv[3] !== "--" + field
+  )
+    throw Error("Expected --prompt, --criteria or --skill");
+  console.log(specialist[field]);
+  process.exit(0);
+}
+if (!specialist && !/^(?:B0[1-4]|[RC]0[1-7]|[PN]0[12])$/.test(id))
+  throw Error(
+    "Expected B01-B04, R01-R07, C01-C07, P01-P02 N01-N02 or A/T/E/F01-07",
+  );
 const pair =
   /^[RC]/.test(id) && id.slice(1) !== "04"
     ? fixture(Number(id.slice(1)), id.startsWith("R"))
@@ -25,6 +39,11 @@ if (!/^[RC]0[17]$/.test(id) && !id.startsWith("N"))
     "eslint.config.mjs",
   ])
     cpSync(join(root, name), join(target, name), { recursive: true });
+if (specialist)
+  cpSync(
+    join(root, "playwright.config.ts"),
+    join(target, "playwright.config.ts"),
+  );
 const page = join(target, "app/page.tsx");
 const source = readFileSync(join(root, "app/page.tsx"), "utf8").replaceAll(
   "\r\n",
