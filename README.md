@@ -1,8 +1,10 @@
 # AuditorX Next.js Skills
 
+Developed by **[I Progress X (IPX)](https://iprogressx.co.th/en)** · พัฒนาโดย **ไอ โปรเกรส เอ็กซ์**
+
 **Stable · v0.2.0** for Codex and Claude Code. Review staged Next.js App Router changes, plan features and test fixes with the bundled public profile. No AuditorX account or MCP server is required.
 
-[Download v0.2.0 ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip) · [Give feedback](https://github.com/thananan-ipx/AuditorX/issues/new/choose) · [Previous v0.1.0 for Codex](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.1.0)
+[About AuditorX](https://iprogressx.co.th/en/auditorx) · [รู้จัก AuditorX](https://iprogressx.co.th/th/auditorx) · [Download v0.2.0 ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip) · [Give feedback](https://github.com/thananan-ipx/AuditorX/issues/new/choose) · [Previous v0.1.0 for Codex](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.1.0)
 
 | Skill | Status | What to try |
 | --- | --- | --- |
