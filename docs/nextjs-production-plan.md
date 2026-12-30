@@ -1,6 +1,6 @@
 # AuditorX Next.js production plan
 
-Draft for v0.2.0 • The current public release is v0.1.0. The milestones and thresholds below are proposals, not test results.
+Planning record for v0.2.0. See the [validation report](../benchmarks/orders/release-0.2.0.md) for measured results.
 
 ## What a team should be able to do
 
@@ -63,7 +63,7 @@ Review output should include scope, profile revision, file and changed line, rul
 
 Use the [engineering standards](../plugins/auditorx-nextjs/skills/auditorx-nextjs-review/references/engineering-standards.md) and [22 acceptance cases](nextjs-acceptance-cases.md) as the evaluation rubric.
 
-[Beta.3 results](../benchmarks/orders/comparison-beta3.md) cover 22 tasks per client and arm, repeated critical cases, project skill selection and Windows/Linux browser grading. Native Linux client trials and marketplace routing remain open.
+[Stable validation](../benchmarks/orders/release-0.2.0.md) records the later two-client retest, MCP checks and browser results. [Beta.3 results](../benchmarks/orders/comparison-beta3.md) cover 22 tasks per client and arm, repeated critical cases, project skill selection and Windows/Linux browser grading. The release check also covers Linux installation. Native Linux model sessions and automatic marketplace routing remain unverified.
 
 Prepare 14 paired review cases, one defect and one valid control per rule. Add four implementation cases (picker race, failed form retry, scoped read, duplicate save), two plan-only tasks and two unrelated prompts. Run the 22 cases per primary client on each supported test configuration. Balance Thai and English prompts. Repeat the picker and data-access cases three times in fresh sessions. Record individual failures rather than averaging them away.
 

@@ -38,6 +38,9 @@ for (const mode of ["build", "review"]) {
   const name = "auditorx-nextjs-" + mode;
   const skill = read("skills/" + name + "/SKILL.md");
   assert.ok(skill.startsWith("---\nname: " + name + "\ndescription: "));
+  assert.ok(skill.includes(profile.revision), name + ": stale profile revision");
+  for (const id of ids)
+    assert.ok(skill.includes(id), name + ": missing quick reference " + id);
   for (const file of ["public-profile.json", "engineering-standards.md"])
     assert.ok(
       skill.includes("](references/" + file + ")"),
