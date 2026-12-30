@@ -1,17 +1,41 @@
-# AuditorX Next.js Skills
+![AuditorX by I Progress X — Next.js skills for Codex and Claude Code](docs/media/auditorx-banner.png)
 
-Developed by **[I Progress X (IPX)](https://iprogressx.co.th/en)** · พัฒนาโดย **ไอ โปรเกรส เอ็กซ์**
+# AuditorX by I Progress X
 
-**Stable · v0.2.0** for Codex and Claude Code. Review staged Next.js App Router changes, plan features and test fixes with the bundled public profile. No AuditorX account or MCP server is required.
+[![Stable v0.2.0](https://img.shields.io/badge/stable-v0.2.0-255CFF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.2.0)
+![Next.js App Router](https://img.shields.io/badge/Next.js-App_Router-071A3D)
+[![Codex](https://img.shields.io/badge/AI-Codex-007A70)](#codex)
+[![Claude Code](https://img.shields.io/badge/AI-Claude_Code-AB482B)](#claude-code)
 
-[About AuditorX](https://iprogressx.co.th/en/auditorx) · [รู้จัก AuditorX](https://iprogressx.co.th/th/auditorx) · [Download v0.2.0 ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip) · [Give feedback](https://github.com/thananan-ipx/AuditorX/issues/new/choose) · [Previous v0.1.0 for Codex](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.1.0)
+**English** · [ภาษาไทย](README.th.md) · [Product page](https://iprogressx.co.th/en/auditorx) · [Download v0.2.0](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip) · [Launch kit](docs/launch.md)
 
-| Skill | Status | What to try |
-| --- | --- | --- |
-| Review | Stable | Check a staged diff for regressions. Ask for a location, impact, fix and test. |
-| Build | Stable | Start with a plan. Use a separate branch for edits and verify the diff before merging. |
+**Review Next.js changes before opening a PR.** These skills from [I Progress X (IPX)](https://iprogressx.co.th/en) work in Codex and Claude Code with bundled rules. No AuditorX account or MCP server is required.
 
-[คู่มือเดโมภาษาไทย](docs/nextjs-launch-th.md) · [ตัวอย่างจำลองแบบออฟไลน์](docs/nextjs-demo-th.html) (download and open locally)
+- **Review** asks the assistant to identify a line, explain the user impact and suggest a regression test.
+- **Build** helps plan a change and implement it on a separate branch. Check the diff and run tests before merging.
+
+[Install for Codex](#codex) · [Install for Claude Code](#claude-code)
+
+## Demo — the request that finished last
+
+A shopper switches from Books to Games. Games appear briefly, then books replace them. In the [sample diff](plugins/auditorx-nextjs/examples/catalog-picker.diff#L18), line 13 of the new file calls `setItems` even when the shopper has moved on.
+
+**Example fix** — give each run of `useEffect` its own `current` flag.
+
+```diff
+ useEffect(() => {
++  let current = true;
+   fetch("/api/catalog?category=" + encodeURIComponent(category))
+     .then((response) => response.json())
+-    .then((data: { items: string[] }) => setItems(data.items));
++    .then((data: { items: string[] }) => {
++      if (current) setItems(data.items);
++    });
++  return () => { current = false; };
+ }, [category]);
+```
+
+**Test it** by returning Games first, then Books. The game should still be visible. [Save the simulation](https://raw.githubusercontent.com/thananan-ipx/AuditorX/main/docs/nextjs-demo-en.html) as HTML, open it locally and click **Switch categories**. It runs without AI calls.
 
 ## Quick start
 
@@ -49,7 +73,7 @@ Ask either assistant to “Plan a fix for losing an order draft after a failed s
 
 ## Validation and safe use
 
-- Both guided clients passed all 14 synthetic review cases. Model behavior varies across projects.
+- Both guided clients passed 22 synthetic cases each, including 14 review cases. Model behavior varies across projects.
 - A proposed fix can still let a delayed response overwrite the current account’s data. Test account changes with a pending request and run lint, type checks and browser tests.
 - Token usage varies with context and tool calls. See [release results and limitations](benchmarks/orders/release-0.2.0.md) and [reproduction guide](benchmarks/orders/README.md).
 

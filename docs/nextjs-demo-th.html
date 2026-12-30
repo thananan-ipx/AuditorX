@@ -9,7 +9,7 @@
     }
     body {
       margin: 0;
-      background: #10151e;
+      background: #071A3D;
       color: #f3f7fc;
       font:
         17px/1.55 "Segoe UI",
@@ -21,6 +21,7 @@
       margin: auto;
       padding: 5vh 5vw;
     }
+    code { overflow-wrap: anywhere; }
     header,
     footer {
       display: flex;
@@ -36,7 +37,7 @@
     b span,
     a,
     em {
-      color: #69e7ca;
+      color: #38DDF5;
     }
     small {
       font: 13px monospace;
@@ -78,10 +79,10 @@
       color: #ffa892;
     }
     .good {
-      color: #69e7ca;
+      color: #38DDF5;
     }
     button {
-      background: #69e7ca;
+      background: #38DDF5;
       padding: 10px 20px;
       font: inherit;
       font-weight: bold;
@@ -100,7 +101,7 @@
       font-size: 14px;
     }
     aside {
-      border-left: 3px solid #69e7ca;
+      border-left: 3px solid #38DDF5;
       padding-left: 18px;
       margin: 30px 0;
     }
@@ -136,7 +137,7 @@
   </style>
   <main>
     <header>
-      <b>Auditor<span>X</span></b
+      <b>Auditor<span>X</span> by I Progress X</b
       ><small>NEXT.JS APP ROUTER / REVIEW DEMO</small>
     </header>
     <h1>เลือก Games แล้วทำไมยังเห็นหนังสือ?</h1>
@@ -217,7 +218,7 @@
       await books;
       outputs[0].classList.add("bad");
       outputs[1].classList.add("good");
-      log.textContent = "Books ตอบทีหลัง · ฝั่งซ้ายแสดงผิดหมวด ฝั่งขวายังแสดง Games";
+      log.textContent = "Books ตอบทีหลัง · ก่อนแก้แสดงผิดหมวด หลังแก้ยังแสดง Games";
       button.disabled = false;
       button.textContent = "เล่นซ้ำ";
     };
