@@ -1,28 +1,23 @@
 ---
 name: auditorx-nextjs-build
-description: Plan or implement Next.js App Router features and repairs, including async data, account switching, forms and filters. Exclude diff-only reviews and unrelated tasks.
+description: Implement, fix or plan Next.js App Router features, including scoped lists, filters, forms and async behavior. Exclude diff reviews and unrelated tasks.
 ---
 
 # Next.js build
 
-Read the target file first. Respect project instructions and the owning package. For plans, give boundaries, files, risks and observable tests without edits. For diff-only reviews use auditorx-nextjs-review.
+Read the target once. Batch it with the owning manifest and applicable project instructions if possible. Use supplied context and stop once the decision is supported. For plans give files, boundaries, risks and observable tests without edits.
 
-## Data ownership comes before UI
+## Trace the rendered data first
 
-For scoped lists, distinguish records owned by a selection from the options in the selector. รายการของบัญชีหมายถึงข้อมูลภายใต้บัญชีนั้น แยกจากรายชื่อบัญชีในเมนู. When switching already works in the UI, preserve it. Check whether the displayed records can come from a previous selection. Renaming a label or adding a second account list cannot fix that failure.
+A request to show records for the active account and support switching concerns **whose data the list displays**. รายการของบัญชีคือข้อมูลในตาราง ไม่ใช่รายชื่อบัญชี หากมีตัวเลือกอยู่แล้ว ให้คง UI เดิม ตรวจจุดที่รับข้อมูลมาแสดง
 
-For any change of context (tenant, account, category, query), work **backwards from the rendered collection**:
+Follow rendered rows back to the state setter after the fetch. Compare the success, error and cleanup paths in that function. Quote the exact success assignment and its enclosing guard. If it is unconditional, say so. A guard on a different branch or a reset before fetching cannot protect this assignment.
 
-1. Identify the state supplying the rows. Find every setter of that state. Ignore resets for the moment. Locate the function that **publishes fetched data** after parsing a response.
-2. Read that function alone again, from the request start through cleanup. Compare all three paths: success, error, finalization. Copy the exact statement that stores the successful result and identify its enclosing condition. Never assume a condition on another line protects this one.
-3. Simulate A starting, B starting, B resolving, A resolving. If the last write can replace B, repair that write in the data loader. A disabled selector, a reset on switch, and a guarded error handler cannot prevent it. Preserve existing authorization checks.
-4. If a sibling path already compares a local request token with the live token, reuse its exact condition **inside the same function** on each unprotected stale write. An early return before publishing is also valid. Verify lexical scope. Never use a token declared in another callback. If a library already guarantees freshness, preserve it.
+Simulate A starting, B starting, B completing, then A completing. If A can overwrite B, fix the publishing statement itself. Reuse a sibling's existing request identity check **in its lexical scope**. For example, when errors already compare the captured and current token, use that same comparison before publishing rows. Do not redesign selectors or alter login to fix a stale read. Preserve library guards and server authorization.
 
-For a structured proposal, include the original success statement, its actual guard or “unguarded”, and the post-change condition in verification. Reject your own proposal if replaying A after B would still replace B. Keep working controls unchanged.
+## Check the proposed change
 
-## Deliver a minimal change
-
-- Use the shortest unique source substring for each replacement. Copy verbatim without leading indentation where possible. Check uniqueness, non-overlap and scope. Avoid reformatting unrelated JSX.
-- Preserve drafts across refresh and isolate them by user. Ask before device persistence. Distinguish refusal from an unknown save outcome. Reuse identity for identical retries only. Avoid synchronous effect resets where an event or derived value suffices.
-- Consult the [public profile](references/public-profile.json) for IDs and only relevant [standards](references/engineering-standards.md) sections. Skip broad scans and lockfiles. No default uploads. On request use get_nextjs_standards with {"profile":"public"} and fall back to bundled rules on failure or incompatible profile or revision.
-- Check the normal path, delayed successes and delayed failures. Run permitted checks. Report cause, files, profile source and revision, rule IDs, tests and gaps. Preserve user work. No implicit install, commit, push or deployment.
+- For a text patch use the shortest unique verbatim statement from the original file. Check each anchor occurs once, edits are disjoint, all variables are in scope and the delayed result is safe. Keep working labels and JSX intact.
+- Preserve drafts on refresh and refusal. Isolate users. Ask before persistent storage. Keep the same operation identity for identical retries after uncertain outcomes, change it for new intent. Avoid synchronous effect resets.
+- Test normal, delayed success and late error paths. Run permitted checks. State cause, files, profile revision, rule IDs, tests and gaps. No implicit installs, commits or uploads.
+- Bundled [public profile](references/public-profile.json) 1.0.0: project-conventions, feature-boundaries, server-client-boundaries, request-lifecycle, data-access, visible-feedback, regression-tests. Read only unresolved guidance in [standards](references/engineering-standards.md). On request use get_nextjs_standards with {"profile":"public"}. Fall back to bundled rules on failure or incompatible profile or revision.

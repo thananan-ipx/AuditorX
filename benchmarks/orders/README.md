@@ -60,7 +60,7 @@ For the clean reference, use `npm test -- --repeat-each=3`. To check that the ev
 
 ## Claude Code trial
 
-See [beta.3](comparison-beta3.md), [beta.2](comparison-beta2.md) and the [earlier six-case trial](comparison-2026-12-16.md). Claude is the default. Pass `-Client codex` to use Codex.
+See [v0.2.0 release checks](release-0.2.0.md), [beta.3](comparison-beta3.md), [beta.2](comparison-beta2.md) and the [earlier six-case trial](comparison-2026-12-16.md). Claude is the default. Pass `-Client codex` to use Codex.
 
 Use PowerShell 7.3 or later, Node 24 and Git. Run these commands in this directory. Without `-Run` the script creates isolated inputs only, with no Claude installation or login required.
 

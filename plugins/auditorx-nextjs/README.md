@@ -1,6 +1,6 @@
 # AuditorX Next.js skills
 
-This v0.2.0-beta.4 development build contains two independent skills for App Router projects. Both use public profile 1.0.0. The v0.1.0 release contains review only.
+The v0.2.0 release contains two independent skills for App Router projects. Both use public profile 1.0.0. The v0.1.0 release contains review only.
 
 | Task | Skill | Effect |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ claude plugin install auditorx-nextjs@auditorx
 
 For a project-only trial without the plugin, place each full [skill folder](skills) under `.claude/skills/` and use `/auditorx-nextjs-build` or `/auditorx-nextjs-review`. Choose one installation method to avoid duplicate discovery. Remove copied folders to undo a manual install. For the marketplace method, run `claude plugin uninstall auditorx-nextjs@auditorx`. Remove the marketplace with `claude plugin marketplace remove auditorx` only if it is no longer needed.
 
-See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces) for distribution options. Local installation and skill inventory were checked with Claude Code 2.1.348. The [paired trial](../../benchmarks/orders/comparison-beta3.md) tested explicit skill instructions in Claude Code and Codex.
+See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces) for distribution options. Local installation and skill inventory were checked with Claude Code 2.1.348. The [release validation](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/release-0.2.0.md) tested explicit skill instructions in Claude Code and Codex.
 
 Install the published Codex package
 
@@ -65,7 +65,7 @@ codex plugin add auditorx-nextjs@auditorx
 
 ## Maintaining the public rules
 
-The editable checklist and standards are in [the review references](skills/auditorx-nextjs-review/references). Run `node scripts/check-skills.mjs --sync` from the repository root after editing those files. Commit both copies together. Run `node scripts/check-skills.mjs` without arguments to check for drift. Neither installed skill needs its sibling. See [Order Lab](../../benchmarks/orders/README.md) for the independent tests.
+The editable checklist and standards are in [the review references](skills/auditorx-nextjs-review/references). Run `node scripts/check-skills.mjs --sync` from the repository root after editing those files. Commit both copies together. Run `node scripts/check-skills.mjs` without arguments to check for drift. Neither installed skill needs its sibling. See [Order Lab](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/README.md) for the independent tests.
 
 Try the example diff
 
