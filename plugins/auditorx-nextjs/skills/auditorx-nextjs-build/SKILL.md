@@ -1,6 +1,6 @@
 ---
 name: auditorx-nextjs-build
-description: Implement, fix or plan Next.js App Router features, including scoped lists, filters, forms and async behavior. Exclude diff reviews and unrelated tasks.
+description: Plan a new feature, implement or fix functionality in a Next.js App Router project. Includes plan-only requests for product features, forms, lists and search.
 ---
 
 # Next.js build
@@ -12,6 +12,10 @@ Read the target once. Batch it with the owning manifest and applicable project i
 A request to show records for the active account and support switching concerns **whose data the list displays**. รายการของบัญชีคือข้อมูลในตาราง ไม่ใช่รายชื่อบัญชี หากมีตัวเลือกอยู่แล้ว ให้คง UI เดิม ตรวจจุดที่รับข้อมูลมาแสดง
 
 Follow rendered rows back to the state setter after the fetch. Compare the success, error and cleanup paths in that function. Quote the exact success assignment and its enclosing guard. If it is unconditional, say so. A guard on a different branch or a reset before fetching cannot protect this assignment.
+
+Before returning a patch, remove edits that only restate the selected account or change existing accessible names. A working selector already displays the active choice. Add account UI only when missing or explicitly requested.
+
+For a new request guard, check the final patch as a whole. Each identifier must be declared in scope. Capture the new generation inside each request before starting it, or keep a per-effect active flag invalidated on cleanup. Guard both success and failure. Include the declaration and cleanup in the actual edits.
 
 Simulate A starting, B starting, B completing, then A completing. If A can overwrite B, fix the publishing statement itself. Reuse a sibling's existing request identity check **in its lexical scope**. For example, when errors already compare the captured and current token, use that same comparison before publishing rows. Do not redesign selectors or alter login to fix a stale read. Preserve library guards and server authorization.
 

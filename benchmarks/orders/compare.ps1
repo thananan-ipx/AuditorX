@@ -7,6 +7,7 @@ param(
     [string]$OutputDirectory,
     [string]$CodexModel='gpt-5.6-luna',
     [switch]$CoreOnly,
+    [switch]$Candidate,
     [switch]$Run
 )
 $ErrorActionPreference='Stop'
@@ -24,6 +25,14 @@ foreach($tool in 'claude','codex'){
         $arms=@('guided-1','baseline-1')
         if($id -in 'B03','B01','R04','R05'){$arms+='baseline-2','guided-2','baseline-3','guided-3'}
         if($id -in 'P01','R04','N02','B03','A01','T01','E01','F01'){$arms+='auto-1'}
+        if ($Candidate) {
+            # One skill-enabled trial per case, preserving repeats and automatic routing checks.
+            $arms = foreach ($item in $arms) {
+                if ($item.StartsWith('baseline-')) { continue }
+                if ($id -match '^[BATEF]') { $item.Replace('guided-', 'inline-') }
+                else { $item }
+            }
+        }
         foreach($label in $arms){
             $key="$tool-$id-$label"
             if(!$Run){$key;continue}
@@ -34,6 +43,8 @@ foreach($tool in 'claude','codex'){
             $trial=& "$PSScriptRoot/claude-trial.ps1" -Case $id -Arm $arm -Client $tool -Claude $Claude -CodexModel $CodexModel -Run
             if($trial.client -ne $tool -or $trial.case -ne $id -or $trial.arm -ne $arm -or !$trial.result -or !$trial.output){throw "Invalid trial $key"}
             $trial|Add-Member -NotePropertyName duration -NotePropertyValue ((Get-Date)-$start).TotalSeconds
+            # Preserve the response outside the disposable workspace for resumed grading.
+            Copy-Item -LiteralPath $trial.result -Destination (Join-Path $out "$key.json")
             $trial|ConvertTo-Json -Depth 8|Set-Content -LiteralPath $path -Encoding utf8NoBOM
             $key
         }

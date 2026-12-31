@@ -1,6 +1,6 @@
 # AuditorX Next.js skills
 
-The v0.3.0 development build contains six independent skills for Next.js App Router. Each bundles public profile 1.0.0. The published v0.2.0 release contains Build and Review.
+The v0.3.0-beta.1 package contains six independent skills for Next.js App Router. Each bundles public profile 1.0.0. The stable v0.2.0 release contains Build and Review.
 
 | Task | Skill | Effect |
 | --- | --- | --- |

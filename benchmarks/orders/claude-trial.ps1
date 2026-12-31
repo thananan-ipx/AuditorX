@@ -96,6 +96,7 @@ if ($structured) {
         $spec = ConvertFrom-Json $schema -AsHashtable
         $item = $spec.properties.edits.items
         $item.properties.file = @{ type='string'; enum=@('app/page.tsx','app/api/desk/route.ts','app/Editor.tsx') }
+        if ($Case -ne 'F02') { $item.properties.file.enum = @('app/page.tsx','app/api/desk/route.ts') }
         $item.required += 'file'
         $schema = ConvertTo-Json $spec -Depth 12 -Compress
     }

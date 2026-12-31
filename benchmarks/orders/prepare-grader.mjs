@@ -19,7 +19,7 @@ const config = readFileSync("playwright.config.ts", "utf8");
 const tests = readFileSync("tests/orders.spec.ts", "utf8");
 const names = readdirSync(pages)
   .filter((file) =>
-    /^(claude|codex)-B0[1-4]-(baseline|guided|auto)-[123]\.tsx$/.test(file),
+    /^(claude|codex)-B0[1-4]-(baseline|guided|inline|auto)-[123]\.tsx$/.test(file),
   )
   .map((file) => file.slice(0, -4))
   .sort();

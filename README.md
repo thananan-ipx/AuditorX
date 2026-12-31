@@ -16,9 +16,9 @@
 
 [Install for Codex](#codex) · [Install for Claude Code](#claude-code)
 
-### Try v0.3.0 from this checkout
+### Try v0.3.0-beta.1
 
-The development build adds **Architecture** for boundary decisions, **Testing** for regressions, **Performance** for measurement and **Refactor** for behavior-preserving changes. Follow the [local installation and examples](plugins/auditorx-nextjs/README.md). The published release remains v0.2.0.
+The beta adds **Architecture** for boundary decisions, **Testing** for regressions, **Performance** for measurement and **Refactor** for behavior-preserving changes. [Install from the beta ZIP](docs/nextjs-beta.md) or [try this checkout](plugins/auditorx-nextjs/README.md). The marketplace commands below follow stable v0.2.0.
 
 ## Demo — the request that finished last
 

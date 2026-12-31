@@ -16,9 +16,9 @@
 
 [ติดตั้ง Codex](#codex) · [ติดตั้ง Claude Code](#claude-code) · [ดูคลิปภาษาไทย](docs/media/AuditorX-Nextjs.webm)
 
-### ทดลอง v0.3.0 จากโค้ดใน branch นี้
+### ทดลอง v0.3.0-beta.1
 
-เพิ่ม **Architecture** สำหรับออกแบบโครงสร้าง, **Testing** สำหรับเขียนเทสต์, **Performance** สำหรับวางแผนวัดความเร็ว และ **Refactor** สำหรับปรับโครงสร้างโดยรักษาพฤติกรรมเดิม [ดูวิธีติดตั้งจากเครื่องและตัวอย่างคำสั่ง](plugins/auditorx-nextjs/README.md) รุ่นที่เผยแพร่บน GitHub ยังเป็น v0.2.0
+เพิ่ม **Architecture** สำหรับออกแบบโครงสร้าง, **Testing** สำหรับเขียนเทสต์, **Performance** สำหรับวางแผนวัดความเร็ว และ **Refactor** สำหรับปรับโครงสร้างโดยรักษาพฤติกรรมเดิม [ดูวิธีติดตั้งจากเครื่องและตัวอย่างคำสั่ง](plugins/auditorx-nextjs/README.md) หรือ [ติดตั้งจาก ZIP รุ่น Beta](docs/nextjs-beta.md) คำสั่งติดตั้งจาก GitHub ด้านล่างจะใช้รุ่น Stable v0.2.0
 
 ## เดโมเมื่อคำขอเก่าตอบช้า
 

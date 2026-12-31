@@ -104,6 +104,16 @@ The first command creates an isolated project. Keep criteria with the grader. Th
 - T requires an executable spec. Inspect it before placing it in a disposable lab under tests. Require a green reference run and a targeted red run for the intended reason. For T01 the evaluator can copy `t01.reference.ts` to `tests/t01.spec.ts` in a separate lab to calibrate the check. To plant the fault remove the page reset in the filter handler only and rebuild before rerunning.
 - F requires exact, disjoint edits. Run `node render-patch.mjs <workspace> <proposal.json> --refactor` for a JSON map of reviewed paths to proposed file contents. A failed match or invalid file fails the trial. Inspect the proposed files before copying them into a disposable lab and run lint, typecheck, build and the reference tests. Verify the requested extraction and preserved contracts manually.
 
+## Candidate validation
+
+[Public beta results and limitations](beta-0.3.0.md)
+
+Run `./compare.ps1 -Candidate` in PowerShell 7.3+ to preview 132 trial IDs across two clients. Add `-Client claude` or `-Client codex` to select one. Add `-Run -OutputDirectory <private-directory>` only when ready to use model quota. Each client gets 50 distinct cases plus eight repeats and eight automatic selection checks. Keep a separate results directory per revision.
+
+For Build and the four specialists this mode supplies the selected skill and a bounded synthetic snapshot inline. Review, planning and unrelated tasks keep the existing guided setup. Auto trials still discover the skills from the project. This matrix omits the unassisted arm. Use the full comparison below for baseline studies. Token totals from different arms include tool reads and response length, so they are not billing estimates.
+
+A completed trial records an answer, not a passing grade. Inspect the saved JSON and workspace before grading. Retain failed trials alongside retests. The Build grader accepts reviewed pages with the inline suffix alongside the existing guided, baseline and auto names.
+
 ## Compare all 50 cases
 
 [Results and limitations](comparison-beta3.md) · [Trial data](comparison-beta3.csv)
