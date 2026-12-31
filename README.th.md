@@ -2,44 +2,62 @@
 
 # AuditorX by I Progress X
 
+[![Public Beta v0.3.0-beta.1](https://img.shields.io/badge/Public_Beta-v0.3.0--beta.1-7947FF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1)
 [![Stable v0.2.0](https://img.shields.io/badge/stable-v0.2.0-255CFF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.2.0)
 ![Next.js App Router](https://img.shields.io/badge/Next.js-App_Router-071A3D)
-[![Codex](https://img.shields.io/badge/AI-Codex-007A70)](#codex)
-[![Claude Code](https://img.shields.io/badge/AI-Claude_Code-AB482B)](#claude-code)
+[![Codex](https://img.shields.io/badge/AI-Codex-007A70)](#public-beta)
+[![Claude Code](https://img.shields.io/badge/AI-Claude_Code-AB482B)](#public-beta)
 
-[English](README.md) · **ภาษาไทย** · [เว็บไซต์ AuditorX](https://iprogressx.co.th/th/auditorx) · [ดาวน์โหลด v0.2.0](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip) · [ชุดเปิดตัว](docs/launch.md)
+[English](README.md) · **ภาษาไทย** · [เว็บไซต์ AuditorX](https://iprogressx.co.th/th/auditorx) · [ชุดโปรโมต](docs/launch.md)
 
-**รีวิวโค้ด Next.js ก่อนเปิด PR** ด้วย Skill จาก [บริษัท ไอ โปรเกรส เอ็กซ์ (IPX)](https://iprogressx.co.th/th) ใช้กับ Codex และ Claude Code ได้โดยไม่ต้องสมัคร AuditorX หรือตั้งค่า MCP
+**v0.3.0 Public Beta มี 6 Skills สำหรับ Next.js App Router** จาก [ไอ โปรเกรส เอ็กซ์](https://iprogressx.co.th/th) ใช้กับ Codex และ Claude Code ได้เลยโดยไม่ต้องสมัคร AuditorX หรือตั้งค่า MCP
 
-- **Review** ชี้บรรทัดที่น่าสงสัย อธิบายสิ่งที่ผู้ใช้จะเจอ และเสนอเทสต์ที่จับปัญหาได้
-- **Build** ช่วยวางแผน ลงมือแก้ใน branch แยก แล้วตรวจ diff และรันเทสต์ก่อน merge
+**[ดาวน์โหลด Beta ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.1/AuditorX-Nextjs-v0.3.0-beta.1.zip)** · [วิธีติดตั้ง Beta](#public-beta) · [Stable v0.2.0](#quick-start)
 
-[ติดตั้ง Codex](#codex) · [ติดตั้ง Claude Code](#claude-code) · [ดูคลิปภาษาไทย](docs/media/AuditorX-Nextjs.webm)
+## เลือก Skill ให้ตรงกับงาน
 
-## เดโมเมื่อคำขอเก่าตอบช้า
+สมมติว่าทีมกำลังทำหน้ารายการสินค้า ผู้ใช้เลือก Games แต่จู่ ๆ หนังสือจากหมวด Books กลับมาแทนที่ แต่ละ Skill ช่วยทีมได้ดังนี้
 
-ผู้ใช้เปลี่ยนจาก Books เป็น Games แล้วเห็นเกมอยู่ครู่หนึ่ง ก่อนที่หนังสือจะกลับมาแทนที่ ใน [diff ตัวอย่าง](plugins/auditorx-nextjs/examples/catalog-picker.diff#L18) บรรทัด 13 ของไฟล์ใหม่เรียก `setItems` ทุกครั้งที่ได้คำตอบ แม้ผู้ใช้จะเปลี่ยนหมวดแล้วก็ตาม
+| Skill | ตัวอย่างงาน |
+| --- | --- |
+| **Architecture** | แยกว่าข้อมูลสินค้าใดควรอยู่บนเซิร์ฟเวอร์ และส่วนใดต้องเก็บในเบราว์เซอร์ |
+| **Build** | สร้างตัวเลือกหมวดสินค้า พร้อมสถานะกำลังโหลด ไม่พบข้อมูล และลองใหม่ |
+| **Review** | ตรวจ diff ว่าคำตอบจาก Books ที่มาช้าจะทับรายการ Games ได้ตรงไหน |
+| **Testing** | เขียน Playwright ให้ Games ตอบก่อน Books แล้วตรวจว่าหน้าจอยังแสดงเกม |
+| **Performance** | วัดเวลาตั้งแต่เลือกหมวดจนเห็นสินค้า เทียบครั้งแรกกับการเปิดซ้ำ |
+| **Refactor** | แยกการโหลดสินค้าเป็น hook โดยคงการยกเลิกคำขอ การลองใหม่ และการแจ้งข้อผิดพลาด |
 
-**ตัวอย่างวิธีแก้** ให้แต่ละรอบของ `useEffect` มีตัวแปร `current` ของตัวเอง
+## Public Beta
 
-```diff
- useEffect(() => {
-+  let current = true;
-   fetch("/api/catalog?category=" + encodeURIComponent(category))
-     .then((response) => response.json())
--    .then((data: { items: string[] }) => setItems(data.items));
-+    .then((data: { items: string[] }) => {
-+      if (current) setItems(data.items);
-+    });
-+  return () => { current = false; };
- }, [category]);
+1. [ดาวน์โหลด v0.3.0-beta.1](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.1/AuditorX-Nextjs-v0.3.0-beta.1.zip) แล้วแตก ZIP ทั้งหมดไว้ในโฟลเดอร์ถาวร
+2. เปิดเทอร์มินัลในโฟลเดอร์ที่มี README และโฟลเดอร์ซ่อน `.agents` กับ `.claude-plugin` หากมี marketplace ชื่อ `auditorx` อยู่แล้ว ให้ใช้โปรไฟล์แยกจาก Stable
+3. เลือกคำสั่งตาม CLI แล้วเปิดเซสชันใหม่ในโปรเจกต์ Next.js
+
+**Codex**
+
+```sh
+codex plugin marketplace add .
+codex plugin add auditorx-nextjs@auditorx
 ```
 
-**ทดสอบ** ให้ Games ตอบก่อน แล้วรอ Books ตอบ ตรวจว่าหน้าจอยังแสดงเกมอยู่ [ดาวน์โหลดเดโม](https://raw.githubusercontent.com/thananan-ipx/AuditorX/main/docs/nextjs-demo-th.html) บันทึกเป็น HTML เปิดในเบราว์เซอร์แล้วกด “ลองสลับหมวด” เดโมนี้จำลองในเครื่องโดยไม่เรียก AI
+**Claude Code · PowerShell**
 
-## เริ่มใช้งาน
+```powershell
+claude plugin marketplace add (Get-Location).Path
+claude plugin install auditorx-nextjs@auditorx
+```
 
-เลือก CLI ที่ใช้ คำสั่งด้านล่างติดตั้งจากสาขาหลัก หากต้องการล็อกเวอร์ชัน ให้แตก ZIP ไว้ในโฟลเดอร์ถาวรแล้วทำตาม README ในไฟล์นั้น หากมี marketplace ชื่อ `auditorx` อยู่แล้ว ให้ทดลองด้วยโปรไฟล์แยก
+สำหรับ Bash หรือ Zsh ใช้ `claude plugin marketplace add "$PWD"` แทนคำสั่งแรก
+
+[ตัวอย่างคำสั่งครบ 6 Skills](docs/launch.md#prompts) · [รายละเอียด Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1) · [รายงานผลทดสอบ](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.1/benchmarks/orders/beta-0.3.0.md)
+
+ทดสอบโจทย์จำลอง 50 ข้อต่อ CLI รวมผลจากหลายรอบที่ปรับคำแนะนำแล้วทดสอบซ้ำเฉพาะจุด ผลเลือก Skill อัตโนมัติรอบล่าสุดตรงตามคาด 8/8 ต่อ CLI ควรตรวจ diff และรันเทสต์ในโปรเจกต์ของคุณเองเสมอ
+
+<a id="quick-start"></a>
+
+## ติดตั้ง Stable v0.2.0
+
+คำสั่ง GitHub ด้านล่างติดตั้งจาก `main` ซึ่งมีเฉพาะ **Build และ Review** หากต้องการล็อกรุ่น ให้ใช้ [Stable ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip)
 
 ### Codex
 
@@ -71,7 +89,28 @@ claude plugin install auditorx-nextjs@auditorx
 
 ลองสั่งว่า “วางแผนแก้ปัญหาร่างคำสั่งซื้อหายเมื่อบันทึกไม่สำเร็จ รวมเทสต์สำหรับการลองใหม่ ห้ามแก้ไฟล์” [ดูคำสั่ง Build ตัวอย่าง diff และการตั้งค่า MCP](plugins/auditorx-nextjs/README.md)
 
-## ผลทดสอบและข้อจำกัด
+## เดโมเมื่อคำขอเก่าตอบช้า
+
+ผู้ใช้เปลี่ยนจาก Books เป็น Games แล้วเห็นเกมอยู่ครู่หนึ่ง ก่อนที่หนังสือจะกลับมาแทนที่ ใน [diff ตัวอย่าง](plugins/auditorx-nextjs/examples/catalog-picker.diff#L18) บรรทัด 13 ของไฟล์ใหม่เรียก `setItems` ทุกครั้งที่ได้คำตอบ แม้ผู้ใช้จะเปลี่ยนหมวดแล้วก็ตาม
+
+**ตัวอย่างวิธีแก้** ให้แต่ละรอบของ `useEffect` มีตัวแปร `current` ของตัวเอง
+
+```diff
+ useEffect(() => {
++  let current = true;
+   fetch("/api/catalog?category=" + encodeURIComponent(category))
+     .then((response) => response.json())
+-    .then((data: { items: string[] }) => setItems(data.items));
++    .then((data: { items: string[] }) => {
++      if (current) setItems(data.items);
++    });
++  return () => { current = false; };
+ }, [category]);
+```
+
+**ทดสอบ** ให้ Games ตอบก่อน แล้วรอ Books ตอบ ตรวจว่าหน้าจอยังแสดงเกมอยู่ [ดาวน์โหลดเดโม](https://raw.githubusercontent.com/thananan-ipx/AuditorX/main/docs/nextjs-demo-th.html) บันทึกเป็น HTML เปิดในเบราว์เซอร์แล้วกด “ลองสลับหมวด” เดโมนี้จำลองในเครื่องโดยไม่เรียก AI
+
+## ผลทดสอบ Stable และข้อจำกัด
 
 ทั้งสอง CLI ผ่านโจทย์จำลอง 22 ข้อต่อเครื่องมือเมื่อเรียก Skill โดยตรง รวมโจทย์รีวิว 14 ข้อ ผลจริงและจำนวน Token ขึ้นกับบริบท [อ่านรายงาน](benchmarks/orders/release-0.2.0.md) และ [วิธีทดสอบซ้ำ](benchmarks/orders/README.md)
 
@@ -83,7 +122,7 @@ claude plugin install auditorx-nextjs@auditorx
 
 Skill มีกฎในตัว ผู้ให้บริการ AI ยังคงประมวลผลบริบทที่คุณแชร์ การขอสถานะสแกนไม่ได้อนุญาตให้อัปโหลดไฟล์ หากต่อ MCP ให้เปิดการยืนยันใน CLI และจำกัดสิทธิ์ฝั่งเซิร์ฟเวอร์
 
-หากต้องการย้อนรุ่น ให้ถอนการติดตั้งก่อน แล้วใช้ [v0.1.0 สำหรับ Codex](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.1.0) หรือ ZIP ที่เคยตรวจสอบแล้วในโปรไฟล์แยก
+เมื่อต้องการกลับไปใช้ Stable ให้ถอนการติดตั้ง Beta ในโปรไฟล์ทดลอง แล้วเปิดโปรไฟล์ Stable เดิม หรือใช้คำสั่ง [ติดตั้ง Stable](#quick-start) ในโปรไฟล์ใหม่
 
 ## ถอนการติดตั้ง
 

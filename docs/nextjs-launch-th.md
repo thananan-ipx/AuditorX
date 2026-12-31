@@ -1,47 +1,20 @@
-# AuditorX สำหรับ Next.js App Router
+# AuditorX Next.js · v0.3.0 Public Beta
 
-## โพสต์เปิดให้ลองใช้
+[ชุดโพสต์เปิดตัวภาษาไทยและอังกฤษ](launch.md) · [คำสั่งทั้ง 6 Skills](launch.md#prompts) · [ดาวน์โหลดปลั๊กอิน Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1)
 
-เคยสลับหมวดสินค้าไปแล้ว แต่หน้าจอยังแสดงสินค้าหมวดเดิมไหมครับ?
+![6 Skills สำหรับ Codex และ Claude Code](media/auditorx-th.png)
 
-ถ้าเราเลือก Books แล้วเปลี่ยนเป็น Games ทันที คำขอ Books ที่ช้ากว่าอาจกลับมาทับผลของ Games ได้ แม้ทั้งสองคำขอจะสำเร็จ
+สำหรับโพสต์แบบเลื่อนดู ให้เรียงภาพตามตารางด้านล่าง
 
-ผมทำ **AuditorX Next.js** ให้ใช้กับ Codex และ Claude Code เพื่อช่วยรีวิวโค้ดก่อนเปิด PR ลองให้ AI ชี้บรรทัดที่ทำให้เกิดปัญหา อธิบายว่าผู้ใช้เจออะไร และเสนอเทสต์ที่จับบั๊กนั้นได้
+| # | Skill | ภาพภาษาไทย | English slide |
+| --- | --- | --- | --- |
+| 1 | **Architecture** | [วางโครงสร้างข้อมูล](media/six/th-01-architecture.png) | [Design the data flow](media/six/en-01-architecture.png) |
+| 2 | **Build** | [สร้างตัวเลือกหมวดสินค้า](media/six/th-02-build.png) | [Build a category picker](media/six/en-02-build.png) |
+| 3 | **Review** | [จับบั๊กจากข้อมูลที่มาช้า](media/six/th-03-review.png) | [Catch a late response](media/six/en-03-review.png) |
+| 4 | **Testing** | [เขียนเทสต์จับบั๊กเดิม](media/six/th-04-testing.png) | [Make the bug reproducible](media/six/en-04-testing.png) |
+| 5 | **Performance** | [วัดเวลาที่ผู้ใช้รอ](media/six/th-05-performance.png) | [Measure the delay](media/six/en-05-performance.png) |
+| 6 | **Refactor** | [แยกโค้ดเป็น hook](media/six/th-06-refactor.png) | [Extract a reusable hook](media/six/en-06-refactor.png) |
 
-ปล่อย v0.2.0 Stable แล้วครับ ใช้กฎที่มากับปลั๊กอินได้เลยโดยไม่ต้องสมัคร AuditorX หรือเปิด MCP เพิ่ม ใช้บัญชี AI ของคุณตามปกติ
+[ดาวน์โหลดชุดโปรโมต ZIP](https://github.com/thananan-ipx/AuditorX/raw/refs/heads/main/docs/media/AuditorX-Launch.zip) · [เดโมสลับหมวดสินค้า](nextjs-demo-th.html)
 
-ลองกับงาน Next.js App Router สักหนึ่ง diff แล้วบอกผมหน่อยครับว่าเจออะไรที่มีประโยชน์ หรือมีจุดไหนที่ AI เตือนเกินจริง ขอแค่ตัวอย่างจำลองที่ไม่มีข้อมูลบริษัทหรือข้อมูลลูกค้า
-
-- ติดตั้งและดูตัวอย่างคำสั่งได้ที่ https://github.com/thananan-ipx/AuditorX
-- ส่งฟีดแบ็กได้ที่ https://github.com/thananan-ipx/AuditorX/issues/new/choose
-
-#Nextjs #CodeReview #ClaudeCode #Codex
-
-## เดโม 45 วินาทีสำหรับคนทำคลิป
-
-ใช้ [ZIP รุ่น v0.2.0](https://github.com/thananan-ipx/AuditorX/releases/download/v0.2.0/AuditorX-Nextjs-v0.2.0.zip) ทำตาม README แล้วเปิด session ใหม่ในโฟลเดอร์ที่แตกไฟล์ ไม่ต้องเปิดโปรเจกต์ลูกค้า
-
-1. **0–10 วินาที** เปิด `plugins/auditorx-nextjs/examples/catalog-picker.diff` ชี้ให้เห็นว่าเมื่อเปลี่ยนหมวดจะมีคำขอใหม่ แล้วถามว่า “ถ้า Books กลับมาหลัง Games จะเกิดอะไรขึ้น?”
-2. **10–25 วินาที** ใช้คำสั่งด้านล่างตาม CLI ที่ติดตั้ง แสดงคำตอบจริง ถ้าตัดเวลารอให้ระบุในคลิป
-3. **25–40 วินาที** ตรวจว่าคำตอบชี้ไปที่ `setItems` บรรทัด 13 ของไฟล์ตัวอย่าง อธิบายผลลัพธ์ที่มาช้า และเสนอเทสต์ที่บังคับให้ Games ตอบก่อน Books โดยรายการสุดท้ายยังเป็น Games
-4. **40–45 วินาที** แสดงลิงก์ GitHub และชวนลองรีวิวหนึ่ง diff
-
-### Codex
-
-```text
-$auditorx-nextjs:auditorx-nextjs-review รีวิว plugins/auditorx-nextjs/examples/catalog-picker.diff ระบุบรรทัด ผลกระทบ วิธีแก้ และเทสต์ที่จับปัญหาได้ ห้ามแก้ไฟล์
-```
-
-### Claude Code
-
-```text
-/auditorx-nextjs:auditorx-nextjs-review รีวิว plugins/auditorx-nextjs/examples/catalog-picker.diff ระบุบรรทัด ผลกระทบ วิธีแก้ และเทสต์ที่จับปัญหาได้ ห้ามแก้ไฟล์
-```
-
-## ถ้าต้องการอ้างผลทดสอบ
-
-[ผล v0.2.0](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/release-0.2.0.md) มาจากโจทย์จำลอง เมื่อสั่งใช้ Skill โดยตรง ทั้งสอง CLI จับข้อผิดพลาดได้ 7 จาก 7 ข้อ และไม่แจ้งปัญหาในตัวอย่างที่ถูกต้อง 7 ข้อ ไม่ควรอ้างว่าแม่นยำ 100% ในงานจริงหรือประหยัด Token ทุกกรณี เมื่อใช้ Build ให้ตรวจ diff และรันเทสต์ก่อนรวมโค้ด
-
-## ไฟล์สำหรับแชร์
-
-[ภาพตัวอย่าง](media/AuditorX-Nextjs.png) · [คลิป WebM](media/AuditorX-Nextjs.webm) · [เดโม HTML](nextjs-demo-th.html) · [ดาวน์โหลดชุดโปรโมต](media/AuditorX-Nextjs-Thai.zip)
+รุ่น Stable v0.2.0 บน main มี Build กับ Review หากต้องการลองครบ 6 Skills ให้ติดตั้งจาก ZIP ของ Public Beta
