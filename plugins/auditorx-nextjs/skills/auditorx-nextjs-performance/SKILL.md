@@ -11,7 +11,7 @@ Pin one user action and metric. Read the affected route and its immediate caller
 - Trace dependency order before parallelizing. Trace both the import graph and network path. Check whether the client already bundles the requested data and compare reuse, freshness and payload trade-offs before caching. Separate per-render reuse from cross-request storage. For session-dependent flows compare a fresh sign-in with switching accounts in a warm browser and verify the resulting account. Verify installed version and configuration, authorization scope, freshness and invalidation. Never share account data to improve a benchmark.
 - For client work, isolate repeated computation from rendering and network waits. Explain why a change would affect the measured path. Prefer a small reversible experiment. Keep loading, error and retry behavior observable.
 
-Compare repeated before/after measurements under matched conditions and check correctness. If evidence is absent, name the hypothesis, exact probe and rejection criterion. Never invent timings, savings or a bottleneck.
+Compare repeated before/after measurements under matched conditions and check correctness. Without timings from this project, call every cause a hypothesis, even when the code clearly shows sequential requests. State what the code proves, such as request order, apart from what stays unknown, such as how much time it costs. Never name a main cause before measuring. For each hypothesis give the exact probe and the result that would reject it. Never invent timings, savings or a bottleneck.
 
 Use supplied context first. Keep code local. Skip MCP unless the user opts into Pro below. Apply public 1.0.0 rules relevant to the task. Consult [standards](references/engineering-standards.md) only for needed sections or [profile](references/public-profile.json) for exact rule text.
 
@@ -25,7 +25,7 @@ Only when the user asks to compare two scans, call `compare_reports` with `{"bef
 
 Without matching standards, continue with public 1.0.0. Name the profile used and missing step. Never claim an unfinished scan passed. If only Pro was wanted, say that part cannot be done.
 
-Use a rule or finding only to form a hypothesis. Pair it with a metric and a repeatable measurement under the same conditions. Never claim faster from fewer findings or without measurements.
+Use a rule or finding only to form a hypothesis. Pair it with a metric and a repeatable measurement under the same conditions. Never claim faster from fewer findings or without measurements. Before saying a change might help, check in the diff that request order, payload or render work really changed. If none did, say so.
 
 ## Close every answer with its rules
 
