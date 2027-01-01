@@ -106,7 +106,7 @@ The first command creates an isolated project. Keep criteria with the grader. Th
 
 ## Candidate validation
 
-[Public beta results and limitations](beta-0.3.0.md)
+[Beta 1 results and limitations](beta-0.3.0.md) · [Beta 2 checks](beta-0.3.0-beta.2.md)
 
 Run `./compare.ps1 -Candidate` in PowerShell 7.3+ to preview 132 trial IDs across two clients. Add `-Client claude` or `-Client codex` to select one. Add `-Run -OutputDirectory <private-directory>` only when ready to use model quota. Each client gets 50 distinct cases plus eight repeats and eight automatic selection checks. Keep a separate results directory per revision.
 

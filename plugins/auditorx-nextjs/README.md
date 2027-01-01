@@ -1,6 +1,6 @@
 # AuditorX Next.js skills
 
-The v0.3.0-beta.1 package contains six independent skills for Next.js App Router. Each bundles public profile 1.0.0. The stable v0.2.0 release contains Build and Review.
+The v0.3.0-beta.2 package contains six independent skills for Next.js App Router. Each bundles public profile 1.0.0. The stable v0.2.0 release contains Build and Review.
 
 | Task | Skill | Effect |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ claude plugin install auditorx-nextjs@auditorx
 
 For a project-only trial without the plugin, place each full [skill folder](skills) under `.claude/skills/` and use `/auditorx-nextjs-build` or `/auditorx-nextjs-review`. Choose one installation method to avoid duplicate discovery. Remove copied folders to undo a manual install. For the marketplace method, run `claude plugin uninstall auditorx-nextjs@auditorx`. Remove the marketplace with `claude plugin marketplace remove auditorx` only if it is no longer needed.
 
-See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces) for distribution options. Local installation and skill inventory were checked with Claude Code 2.1.348. The [release validation](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/release-0.2.0.md) tested explicit skill instructions in Claude Code and Codex.
+See [Claude Code marketplace documentation](https://code.claude.com/docs/en/plugin-marketplaces) for distribution options. Local installation and skill inventory were checked with Claude Code 2.1.358. The [release validation](https://github.com/thananan-ipx/AuditorX/blob/v0.2.0/benchmarks/orders/release-0.2.0.md) tested explicit skill instructions in Claude Code and Codex.
 
 Install the published Codex package
 
@@ -91,6 +91,12 @@ Open the AuditorX checkout in Codex or download [the example diff](examples/cata
 > $auditorx-nextjs:auditorx-nextjs-review Review `catalog-picker.diff` using the public profile. Report the highest-impact verified finding and a regression test. Leave the code as-is.
 
 When running from the AuditorX root, use `plugins/auditorx-nextjs/examples/catalog-picker.diff` in the prompt. A supported finding is `app/catalog/category-picker.tsx:13` under `request-lifecycle`. A slow response for Books can replace the results for Games after the user switches categories. Cancel superseded requests and guard writes from stale responses. In the regression test, resolve Games first and Books last, then assert that Games remains visible.
+
+## Rules named in each answer
+
+Every answer should end with the profile, its revision and the rule IDs that shaped it, such as `public 1.0.0: request-lifecycle`. Review findings each carry their own ID. If a rules line is missing, ask for it.
+
+The skills also describe an optional server named `auditorx-pro` for project standards and local scan reports. It is a private pilot and is not part of this package. Skills use it only when you ask for Pro or project standards and the server is connected. Otherwise they use the bundled public profile.
 
 ## Connect AuditorX MCP
 
