@@ -1,6 +1,6 @@
 # AuditorX by I Progress X · Next.js v0.3.0 Public Beta
 
-**[Download launch kit · ชุดโปรโมต ZIP](https://github.com/thananan-ipx/AuditorX/raw/refs/heads/main/docs/media/AuditorX-Launch.zip)** · [ติดตั้งปลั๊กอิน Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1) · [Feedback](https://github.com/thananan-ipx/AuditorX/issues/new/choose)
+**[Download launch kit · ชุดโปรโมต ZIP](https://github.com/thananan-ipx/AuditorX/raw/refs/heads/main/docs/media/AuditorX-Launch.zip)** · [ติดตั้งปลั๊กอิน Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2) · [Feedback](https://github.com/thananan-ipx/AuditorX/issues/new/choose)
 
 ใช้ภาพรวม 1200 × 630 px สำหรับโพสต์เดี่ยว หรือเลือกภาพสี่เหลี่ยม 1080 × 1080 px ตามลำดับ 01–06 สำหรับโพสต์แบบเลื่อนดู ใช้ลิงก์ Release ในโพสต์เพื่อให้ผู้ทดลองได้ครบทั้ง 6 Skills
 
@@ -32,7 +32,7 @@
 
 ใช้กับ Codex หรือ Claude Code ได้เลย ไม่ต้องสมัคร AuditorX หรือเปิด MCP เพิ่ม ดาวน์โหลด ZIP รุ่น Beta แล้วทำตาม README ในโฟลเดอร์ที่แตกไฟล์
 
-https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1
+https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2
 
 ลองแล้วอยากรู้ว่า AI เลือก Skill ได้ตรงงานไหม มีจุดไหนที่ควรปรับบ้าง ฝากตัวอย่างจำลองไว้ที่ https://github.com/thananan-ipx/AuditorX/issues/new/choose โดยไม่ใส่ข้อมูลลูกค้าหรือโค้ดภายในนะครับ
 
@@ -53,7 +53,7 @@ At I Progress X, we used this example to show how six skills in **AuditorX v0.3.
 
 Try the beta with Codex or Claude Code. Download the beta ZIP and follow the enclosed README. No AuditorX account or MCP setup is required.
 
-https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1
+https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2
 
 Did the assistant pick the skill you expected? Share a synthetic example at https://github.com/thananan-ipx/AuditorX/issues/new/choose and leave out private code and customer data.
 
@@ -65,7 +65,7 @@ Did the assistant pick the skill you expected? Share a synthetic example at http
 
 ทีมพัฒนาที่ใช้ Codex และ Claude Code สามารถทดลอง **Architecture** เพื่อวางโครงสร้าง **Build** เพื่อพัฒนาฟีเจอร์ และ **Review** เพื่อตรวจโค้ดก่อนเปิด Pull Request รุ่นนี้ยังเพิ่ม **Testing** สำหรับเขียนเทสต์ **Performance** สำหรับวางแผนวัดความเร็ว และ **Refactor** สำหรับปรับโครงสร้างโดยคงพฤติกรรมเดิม
 
-[ดาวน์โหลด Public Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1) · [เว็บไซต์ AuditorX](https://iprogressx.co.th/th/auditorx)
+[ดาวน์โหลด Public Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2) · [เว็บไซต์ AuditorX](https://iprogressx.co.th/th/auditorx)
 
 ## Prompts
 
@@ -119,12 +119,12 @@ $auditorx-nextjs:auditorx-nextjs-refactor เสนอวิธีแยกก�
 
 - **0–10 วินาที** เปิด [เดโมไทย](nextjs-demo-th.html) หรือ [English demo](nextjs-demo-en.html) หลังแตก ZIP กดสลับหมวด บอกผู้ชมว่าเป็นภาพจำลองในเครื่อง
 - **10–25 วินาที** แสดงการ์ด Architecture และ Build อธิบายว่าใครเก็บหมวดที่เลือกและต้องแสดงอะไรตอนโหลด
-- **25–40 วินาที** เปิด [ตัวอย่าง diff](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.1/plugins/auditorx-nextjs/examples/catalog-picker.diff#L18) ชี้บรรทัด 13 ของไฟล์ใหม่ แล้วแสดงการ์ด Review และ Testing ให้เห็นว่าคำตอบเก่าทับข้อมูลใหม่ได้อย่างไรและจะเขียนเทสต์จับได้อย่างไร
+- **25–40 วินาที** เปิด [ตัวอย่าง diff](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/plugins/auditorx-nextjs/examples/catalog-picker.diff#L18) ชี้บรรทัด 13 ของไฟล์ใหม่ แล้วแสดงการ์ด Review และ Testing ให้เห็นว่าคำตอบเก่าทับข้อมูลใหม่ได้อย่างไรและจะเขียนเทสต์จับได้อย่างไร
 - **40–55 วินาที** ใช้การ์ด Performance และ Refactor อธิบายวิธีวัดก่อนปรับ แล้วใช้เทสต์เดิมตรวจหลังแยก hook
-- **55–60 วินาที** แสดง [หน้า Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1) ชวนเลือกหนึ่ง Skill แล้วส่งข้อเสนอแนะ
+- **55–60 วินาที** แสดง [หน้า Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2) ชวนเลือกหนึ่ง Skill แล้วส่งข้อเสนอแนะ
 
 ## ขอบเขตผลทดสอบ · Claims
 
-[รายงานการทดสอบ](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.1/benchmarks/orders/beta-0.3.0.md) ครอบคลุมโจทย์จำลอง 50 ข้อต่อ CLI มีการแก้ไขและทดสอบซ้ำเฉพาะข้อ ผลนี้ใช้รับประกันความแม่นยำหรือค่าใช้จ่ายในโปรเจกต์จริงไม่ได้
+[รายงานการทดสอบ](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/benchmarks/orders/beta-0.3.0-beta.2.md) ของ Beta 2 ใช้โจทย์จำลอง Skill ละหนึ่งข้อต่อ CLI บน Windows และพบ Performance บน Codex สรุปสาเหตุเกินหลักฐาน 1 ใน 3 ครั้ง ส่วน [โจทย์ 50 ข้อต่อ CLI](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/benchmarks/orders/beta-0.3.0.md) เป็นผลของ Beta 1 และไม่ได้รันซ้ำ ห้ามอ้างเป็นผลของ Beta 2 ผลเหล่านี้ใช้รับประกันความแม่นยำหรือค่าใช้จ่ายในโปรเจกต์จริงไม่ได้
 
-The report covers 50 synthetic tasks per client with targeted retests. The clip and offline demos illustrate the review example. They do not show live model output. The default marketplace still installs Stable v0.2.0 with Build and Review.
+The Beta 2 report covers one synthetic task per skill on each client, on Windows. One of three Codex Performance runs overstated a cause. The 50-task results belong to Beta 1 and were not repeated, so do not present them as Beta 2 results. The clip and offline demos illustrate the review example. They do not show live model output. The default marketplace still installs Stable v0.2.0 with Build and Review.

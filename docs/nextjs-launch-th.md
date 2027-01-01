@@ -1,6 +1,6 @@
 # AuditorX Next.js · v0.3.0 Public Beta
 
-[ชุดโพสต์เปิดตัวภาษาไทยและอังกฤษ](launch.md) · [คำสั่งทั้ง 6 Skills](launch.md#prompts) · [ดาวน์โหลดปลั๊กอิน Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1)
+[ชุดโพสต์เปิดตัวภาษาไทยและอังกฤษ](launch.md) · [คำสั่งทั้ง 6 Skills](launch.md#prompts) · [ดาวน์โหลดปลั๊กอิน Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2)
 
 ![6 Skills สำหรับ Codex และ Claude Code](media/auditorx-th.png)
 

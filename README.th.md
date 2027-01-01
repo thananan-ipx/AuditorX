@@ -2,7 +2,7 @@
 
 # AuditorX by I Progress X
 
-[![Public Beta v0.3.0-beta.1](https://img.shields.io/badge/Public_Beta-v0.3.0--beta.1-7947FF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1)
+[![Public Beta v0.3.0-beta.2](https://img.shields.io/badge/Public_Beta-v0.3.0--beta.2-7947FF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2)
 [![Stable v0.2.0](https://img.shields.io/badge/stable-v0.2.0-255CFF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.2.0)
 ![Next.js App Router](https://img.shields.io/badge/Next.js-App_Router-071A3D)
 [![Codex](https://img.shields.io/badge/AI-Codex-007A70)](#public-beta)
@@ -12,7 +12,7 @@
 
 **v0.3.0 Public Beta มี 6 Skills สำหรับ Next.js App Router** จาก [ไอ โปรเกรส เอ็กซ์](https://iprogressx.co.th/th) ใช้กับ Codex และ Claude Code ได้เลยโดยไม่ต้องสมัคร AuditorX หรือตั้งค่า MCP
 
-**[ดาวน์โหลด Beta ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.1/AuditorX-Nextjs-v0.3.0-beta.1.zip)** · [วิธีติดตั้ง Beta](#public-beta) · [Stable v0.2.0](#quick-start)
+**[ดาวน์โหลด Beta ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.2/AuditorX-Nextjs-v0.3.0-beta.2.zip)** · [วิธีติดตั้ง Beta](#public-beta) · [Stable v0.2.0](#quick-start)
 
 ## เลือก Skill ให้ตรงกับงาน
 
@@ -29,7 +29,7 @@
 
 ## Public Beta
 
-1. [ดาวน์โหลด v0.3.0-beta.1](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.1/AuditorX-Nextjs-v0.3.0-beta.1.zip) แล้วแตก ZIP ทั้งหมดไว้ในโฟลเดอร์ถาวร
+1. [ดาวน์โหลด v0.3.0-beta.2](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.2/AuditorX-Nextjs-v0.3.0-beta.2.zip) แล้วแตก ZIP ทั้งหมดไว้ในโฟลเดอร์ถาวร
 2. เปิดเทอร์มินัลในโฟลเดอร์ที่มี README และโฟลเดอร์ซ่อน `.agents` กับ `.claude-plugin` หากมี marketplace ชื่อ `auditorx` อยู่แล้ว ให้ใช้โปรไฟล์แยกจาก Stable
 3. เลือกคำสั่งตาม CLI แล้วเปิดเซสชันใหม่ในโปรเจกต์ Next.js
 
@@ -49,9 +49,9 @@ claude plugin install auditorx-nextjs@auditorx
 
 สำหรับ Bash หรือ Zsh ใช้ `claude plugin marketplace add "$PWD"` แทนคำสั่งแรก
 
-[ตัวอย่างคำสั่งครบ 6 Skills](docs/launch.md#prompts) · [รายละเอียด Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1) · [รายงานผลทดสอบ](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.1/benchmarks/orders/beta-0.3.0.md)
+[ตัวอย่างคำสั่งครบ 6 Skills](docs/launch.md#prompts) · [รายละเอียด Beta](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2) · [รายงานผลทดสอบ](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/benchmarks/orders/beta-0.3.0-beta.2.md)
 
-ทดสอบโจทย์จำลอง 50 ข้อต่อ CLI รวมผลจากหลายรอบที่ปรับคำแนะนำแล้วทดสอบซ้ำเฉพาะจุด ผลเลือก Skill อัตโนมัติรอบล่าสุดตรงตามคาด 8/8 ต่อ CLI ควรตรวจ diff และรันเทสต์ในโปรเจกต์ของคุณเองเสมอ
+Beta 2 ทดสอบบน Windows ด้วยโจทย์จำลอง Skill ละหนึ่งข้อต่อ CLI โดย Performance บน Codex สรุปสาเหตุเกินหลักฐาน 1 ใน 3 ครั้ง รุ่นนี้ไม่ได้รัน [โจทย์ 50 ข้อของ Beta 1](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/benchmarks/orders/beta-0.3.0.md) ซ้ำ ซึ่งรวมการทดสอบเลือก Skill อัตโนมัติด้วย ควรตรวจ diff และรันเทสต์ในโปรเจกต์ของคุณเองเสมอ
 
 <a id="quick-start"></a>
 
