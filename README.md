@@ -2,7 +2,7 @@
 
 # AuditorX by I Progress X
 
-[![Public Beta v0.3.0-beta.1](https://img.shields.io/badge/Public_Beta-v0.3.0--beta.1-7947FF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1)
+[![Public Beta v0.3.0-beta.2](https://img.shields.io/badge/Public_Beta-v0.3.0--beta.2-7947FF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2)
 [![Stable v0.2.0](https://img.shields.io/badge/stable-v0.2.0-255CFF)](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.2.0)
 ![Next.js App Router](https://img.shields.io/badge/Next.js-App_Router-071A3D)
 [![Codex](https://img.shields.io/badge/AI-Codex-007A70)](#public-beta)
@@ -12,7 +12,7 @@
 
 **v0.3.0 Public Beta brings six Next.js App Router skills to Codex and Claude Code.** Built by [I Progress X](https://iprogressx.co.th/en) with bundled rules. No AuditorX account or MCP server is required.
 
-**[Download beta ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.1/AuditorX-Nextjs-v0.3.0-beta.1.zip)** · [Install the beta](#public-beta) · [Stable v0.2.0](#quick-start)
+**[Download beta ZIP](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.2/AuditorX-Nextjs-v0.3.0-beta.2.zip)** · [Install the beta](#public-beta) · [Stable v0.2.0](#quick-start)
 
 ## Choose a skill
 
@@ -29,7 +29,7 @@ A shopper switches from Books to Games. The games appear, then a delayed respons
 
 ## Public Beta
 
-1. [Download v0.3.0-beta.1](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.1/AuditorX-Nextjs-v0.3.0-beta.1.zip) and extract the entire ZIP to a permanent location.
+1. [Download v0.3.0-beta.2](https://github.com/thananan-ipx/AuditorX/releases/download/v0.3.0-beta.2/AuditorX-Nextjs-v0.3.0-beta.2.zip) and extract the entire ZIP to a permanent location.
 2. Open a terminal in the folder containing the README and the hidden `.agents` and `.claude-plugin` directories. Use a separate profile if the `auditorx` marketplace is already installed.
 3. Run the commands for your client, then start a new session in your Next.js project.
 
@@ -49,9 +49,9 @@ claude plugin install auditorx-nextjs@auditorx
 
 For Bash or Zsh, use `claude plugin marketplace add "$PWD"` for the first command.
 
-[Prompts for all six skills](docs/launch.md#prompts) · [Beta release](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.1) · [Validation report](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.1/benchmarks/orders/beta-0.3.0.md)
+[Prompts for all six skills](docs/launch.md#prompts) · [Beta release](https://github.com/thananan-ipx/AuditorX/releases/tag/v0.3.0-beta.2) · [Validation report](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/benchmarks/orders/beta-0.3.0-beta.2.md)
 
-Each CLI ran 50 distinct synthetic tasks across multiple revisions with targeted retests. The final eight automatic selection checks matched expectations on each client. Verify changes in your own project.
+Beta 2 was checked on Windows with one synthetic task per skill in each CLI. One of three Codex Performance runs overstated a cause before timing. Beta 2 did not repeat the [50-task checks from Beta 1](https://github.com/thananan-ipx/AuditorX/blob/v0.3.0-beta.2/benchmarks/orders/beta-0.3.0.md), which also covered automatic skill selection. Verify changes in your own project.
 
 ## Quick start
 
